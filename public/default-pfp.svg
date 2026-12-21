@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="55%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="shirt" x1="60" y1="155" x2="180" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="48" fill="url(#bg)" />
+  <circle cx="190" cy="48" r="36" fill="rgba(255,255,255,0.12)" />
+  <circle cx="42" cy="185" r="28" fill="rgba(255,255,255,0.1)" />
+  <!-- Shoulders -->
+  <path d="M44 240c6-44 36-70 76-70s70 26 76 70H44Z" fill="url(#shirt)" />
+  <!-- Neck -->
+  <rect x="103" y="138" width="34" height="32" rx="14" fill="#f1c29b" />
+  <!-- Head -->
+  <circle cx="120" cy="102" r="44" fill="#f5cca8" />
+  <!-- Hair -->
+  <path d="M74 96c0-29 21-48 47-48 25 0 45 17 46 43-8-12-22-17-41-17-20 0-37 8-52 22Z" fill="#1e1b4b" />
+  <!-- Glasses -->
+  <rect x="87" y="95" width="27" height="19" rx="6" stroke="#0f172a" stroke-width="3.5" fill="rgba(255,255,255,0.18)" />
+  <rect x="126" y="95" width="27" height="19" rx="6" stroke="#0f172a" stroke-width="3.5" fill="rgba(255,255,255,0.18)" />
+  <path d="M114 103h12" stroke="#0f172a" stroke-width="3.5" />
+  <!-- Smile -->
+  <path d="M107 124c5 6 21 6 26 0" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,190 @@
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, ExternalLink, Github, Pencil, X, ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { ProjectArt } from './ProjectArt';
+import { ProjectRibbon, wrap } from './ProjectRibbon';
+import type { ProjectItem } from '../types/portfolio';
+import './projects.css';
+
+interface ProjectsSectionProps {
+  projects: ProjectItem[];
+  previewMode: boolean;
+  onManageProjects: () => void;
+}
+
+function normalizeUrl(url: string): string {
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (/^(https?:\/\/|mailto:|#)/i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
+
+export function ProjectsSection({
+  projects,
+  previewMode,
+  onManageProjects,
+}: ProjectsSectionProps) {
+  const [featured, setFeatured] = useState(false);
+  const items = featured ? projects.filter(p => p.featured) : projects;
+  const [target, setTarget] = useState(0);
+  const [hover, setHover] = useState(false);
+  const [viewing, setViewing] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const section = useRef<HTMLElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const count = items.length;
+  const index = count ? wrap(target, count) : 0;
+  const selected = items[index];
+  const navigate = (by: number) => setTarget(t => t + by);
+
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(media.matches);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting),
+      { threshold: .25 });
+    observer.observe(section.current!);
+    media.addEventListener('change', sync);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener('change', sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!visible || hover || reduced || viewing || count < 2) return;
+    const timer = window.setInterval(() => {
+      const focus = document.activeElement;
+      if (section.current?.contains(focus) && focus?.matches(':focus-visible')) return;
+      if (!document.hidden) navigate(1);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [visible, hover, reduced, viewing, count, target]);
+
+  function open(slot: number) {
+    setTarget(slot);
+    setViewing(true);
+    dialog.current?.showModal();
+  }
+
+  const positions = count >= 3 ? [-1, 0, 1] : count === 2 ? [-index, 1-index] : [0];
+
+  return (
+    <section id="projects" ref={section} aria-label="Projects" aria-roledescription="carousel"
+      className={`section showcase ${visible ? 'in-view' : ''}`}
+      onKeyDown={e => {
+        if (count && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+          e.preventDefault();
+          navigate(e.key === 'ArrowLeft' ? -1 : 1);
+        }
+      }}>
+      <div className="showcase-tools">
+        <button type="button" aria-pressed={featured} onClick={() => {
+          setTarget(0);
+          setFeatured(!featured);
+        }}><Star size={14} />Featured</button>
+        {import.meta.env.DEV && !previewMode && <button type="button" onClick={onManageProjects}><Pencil size={13} />Edit Projects</button>}
+      </div>
+      {selected ? <>
+        <div className="showcase-intro">
+          <p className="section-eyebrow showcase-kicker">Selected Projects <span>{String(index+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span></p>
+          <div className="showcase-stack" aria-live={reduced ? 'polite' : 'off'}>
+            {items.map(item => (
+              <div key={item.id} className="showcase-copy" aria-hidden={selected !== item}>
+                <h2>{item.title}</h2>
+                <p>{item.description}</p>
+              </div>
+            ))}
+          </div>
+          <button type="button" className="btn btn-primary showcase-link" onClick={() => open(target)}>
+            View Project <ArrowRight size={17} />
+          </button>
+        </div>
+        <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
+          <ProjectRibbon items={items} target={target} reduced={reduced} select={setTarget} open={open} />
+        </div>
+        <div className="showcase-controls">
+          <button type="button" className="gallery-arrow" aria-label="Previous project" onClick={() => navigate(-1)}>
+            <ChevronLeft size={19} />
+          </button>
+          <div className="project-picks">
+            {positions.map(offset => {
+              const item = items[wrap(target + offset, count)];
+              return (
+                <button key={item.id} type="button" aria-current={offset === 0 ? 'true' : undefined}
+                  onClick={() => offset ? navigate(offset) : open(target)}>
+                  <strong>{item.title}</strong>
+                  <span>{item.tags.slice(0, 3).join(' · ')}</span>
+                </button>
+              );
+            })}
+          </div>
+          <button type="button" className="gallery-arrow" aria-label="Next project" onClick={() => navigate(1)}>
+            <ChevronRight size={19} />
+          </button>
+        </div>
+      </> : <div className="showcase-empty">
+        <h2>{featured ? 'No featured projects' : 'No projects yet'}</h2>
+        {featured && <button className="btn btn-primary showcase-link" onClick={() => setFeatured(false)}>Show all projects</button>}
+      </div>}
+      <dialog ref={dialog} className="project-dialog" aria-label="Project gallery"
+        onClose={() => setViewing(false)}
+        onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+        {selected && <article>
+          <ProjectArt key={selected.id} project={selected} />
+          <button className="icon-btn close-gallery" aria-label="Close gallery" onClick={() => dialog.current?.close()}>
+            <X size={18} />
+          </button>
+          <ProjectBody project={selected} />
+          {count > 1 && <div className="gallery-controls">
+            <button className="icon-btn" aria-label="Previous project" onClick={() => navigate(-1)}><ChevronLeft size={18} /></button>
+            <span aria-live="polite">{index + 1} / {count}</span>
+            <button className="icon-btn" aria-label="Next project" onClick={() => navigate(1)}><ChevronRight size={18} /></button>
+          </div>}
+        </article>}
+      </dialog>
+    </section>
+  );
+}
+
+function ProjectBody({ project }: { project: ProjectItem }) {
+  return (
+    <div className="project-body">
+      <h3 className="project-title">{project.title}</h3>
+      <p className="project-desc">{project.description}</p>
+
+      <div className="project-tags">
+        {project.tags.map((tag) => (
+          <span key={tag} className="tag-chip">
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      <div className="project-links">
+        {project.liveUrl && (
+          <a
+            href={normalizeUrl(project.liveUrl)}
+            target="_blank"
+            rel="noreferrer"
+            className="project-link"
+          >
+            <ExternalLink size={15} />
+            <span>Live Demo</span>
+          </a>
+        )}
+        {project.repoUrl && (
+          <a
+            href={normalizeUrl(project.repoUrl)}
+            target="_blank"
+            rel="noreferrer"
+            className="project-link"
+          >
+            <Github size={15} />
+            <span>Source</span>
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
