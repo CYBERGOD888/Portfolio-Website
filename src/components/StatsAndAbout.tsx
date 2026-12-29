@@ -1,6 +1,7 @@
 import type { PortfolioData } from '../types/portfolio';
 import { Reveal } from './Reveal';
 import { ProfileCard } from './ProfileCard';
+import { CountUpStat } from './CountUpStat';
 import { Code2, Layers, Star, Smile } from 'lucide-react';
 
 const icons = [Code2, Layers, Star, Smile];
@@ -22,7 +23,7 @@ export function StatsAndAbout({ data }: StatsAndAboutProps) {
                 <Reveal key={stat.id} delay={idx * 70}>
                   <div className="stat-card">
                     <span className="stat-icon"><Icon size={23} strokeWidth={1.7} /></span>
-                    <div><div className="stat-value">{stat.value}</div>
+                    <div><div className="stat-value"><CountUpStat value={stat.value} delay={idx * 70} /></div>
                     <div className="stat-label">{stat.label}</div></div>
                   </div>
                 </Reveal>

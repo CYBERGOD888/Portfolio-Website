@@ -162,6 +162,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   color: var(--ink); background: var(--wash); border: 1px solid var(--line);
 }
 .stat-value { color: var(--text); font-size: 2rem; letter-spacing: -.05em; font-weight: 700; }
+.stat-count { display: inline-block; font-variant-numeric: tabular-nums; }
 .stat-label { font-size: .83rem; margin-top: .2rem; }
 .section { padding: clamp(48px, 6vw, 80px) 0; border-bottom: 1px solid var(--border); }
 .section-eyebrow { color: var(--ink); font-size: .72rem; letter-spacing: .13em; }
