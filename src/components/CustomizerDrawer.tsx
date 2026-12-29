@@ -730,6 +730,17 @@ export function CustomizerDrawer({
                     <span>Add</span>
                   </button>
                 </div>
+                <label className="checkbox-field">
+                  <input type="checkbox" checked={data.autoGithubStars}
+                    onChange={e => onUpdate(p => ({ ...p, autoGithubStars: e.target.checked }))} />
+                  <span>Automatically sync Open Source Stars from GitHub</span>
+                </label>
+                {data.autoGithubStars && <label className="field">
+                  <span>GitHub username</span>
+                  <input type="text" value={data.githubStarsUsername}
+                    onChange={e => onUpdate(p => ({ ...p, githubStarsUsername: e.target.value.trim() }))} />
+                  <small>The Open Source Stars card uses the total stars on this account’s public repositories. Its saved value is shown if GitHub is unavailable.</small>
+                </label>}
                 {data.stats.map((stat) => (
                   <div key={stat.id} className="inline-item-row">
                     <input

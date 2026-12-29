@@ -24,6 +24,8 @@ The Projects carousel rotates every six seconds. Drag or swipe to browse, or use
 
 The contact form opens a draft in the visitor's email app for them to send.
 
+The Open Source Stars stat reads the sum of stars on public, non-fork repositories owned by the GitHub username set under **About → Stats** in the admin panel. The page reads the count when opened and checks again about every 15 minutes while open, using a 15-minute browser cache. New stars appear without a new deployment. When GitHub cannot be reached or its API limit is reached, the saved stat value remains visible. Other stats still use their saved values.
+
 ## Local Development
 
 ```bash

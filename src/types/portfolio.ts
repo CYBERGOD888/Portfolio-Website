@@ -78,6 +78,8 @@ export interface HeroConfig {
 
 export interface PortfolioData {
   hero: HeroConfig;
+  githubStarsUsername: string;
+  autoGithubStars: boolean;
   theme: ThemeMode;
   accentColor: string;
   cursorStyle: CursorStyle;

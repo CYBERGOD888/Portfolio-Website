@@ -2,6 +2,7 @@ import type { PortfolioData } from '../types/portfolio';
 import { Reveal } from './Reveal';
 import { ProfileCard } from './ProfileCard';
 import { CountUpStat } from './CountUpStat';
+import { useGithubStars } from '../hooks/useGithubStars';
 import { Code2, Layers, Star, Smile } from 'lucide-react';
 
 const icons = [Code2, Layers, Star, Smile];
@@ -11,6 +12,7 @@ interface StatsAndAboutProps {
 }
 
 export function StatsAndAbout({ data }: StatsAndAboutProps) {
+  const githubStars = useGithubStars(data.githubStarsUsername, data.autoGithubStars && data.sections.stats);
   return (
     <>
       {data.sections.stats && data.stats.length > 0 && (
@@ -23,7 +25,7 @@ export function StatsAndAbout({ data }: StatsAndAboutProps) {
                 <Reveal key={stat.id} delay={idx * 70}>
                   <div className="stat-card">
                     <span className="stat-icon"><Icon size={23} strokeWidth={1.7} /></span>
-                    <div><div className="stat-value"><CountUpStat value={stat.value} delay={idx * 70} /></div>
+                    <div><div className="stat-value"><CountUpStat value={stat.id === 'stat-3' && data.autoGithubStars && githubStars !== null ? String(githubStars) : stat.value} delay={idx * 70} /></div>
                     <div className="stat-label">{stat.label}</div></div>
                   </div>
                 </Reveal>

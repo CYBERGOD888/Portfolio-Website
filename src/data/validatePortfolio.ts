@@ -19,6 +19,7 @@ export function validPortfolio(value: unknown): value is PortfolioData {
   if (!matches(value, defaultPortfolio)) return false;
   const data = value as PortfolioData;
   return ['light', 'dark'].includes(data.theme)
+    && (!data.autoGithubStars || /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(data.githubStarsUsername))
     && /^#[0-9a-f]{6}$/i.test(data.accentColor)
     && ['editorial','split','minimal','kinetic','centered'].includes(data.hero.layout)
     && ['ring','spotlight','dot','off'].includes(data.cursorStyle)

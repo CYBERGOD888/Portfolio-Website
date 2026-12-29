@@ -41,6 +41,8 @@ export const HERO_BG_PRESETS = [
 ];
 
 export const defaultPortfolio: PortfolioData = {
+  githubStarsUsername: 'CYBERGOD888',
+  autoGithubStars: true,
   theme: 'dark',
   accentColor: '#8975ff',
   cursorStyle: 'off',
