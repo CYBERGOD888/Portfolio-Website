@@ -1,7 +1,7 @@
 {
   "theme": "dark",
   "accentColor": "#f58300",
-  "cursorStyle": "spotlight",
+  "cursorStyle": "ring",
   "hero": {
     "layout": "editorial",
     "badge": "Available for projects",
@@ -31,22 +31,22 @@
     {
       "id": "stat-1",
       "label": "Years Experience",
-      "value": "7+"
+      "value": "1+"
     },
     {
       "id": "stat-2",
       "label": "Projects Shipped",
-      "value": "250"
+      "value": "3"
     },
     {
       "id": "stat-3",
       "label": "Open Source Stars",
-      "value": "15000"
+      "value": "1"
     },
     {
       "id": "stat-4",
       "label": "Client Satisfaction",
-      "value": "0%"
+      "value": "50%"
     }
   ],
   "skills": [
