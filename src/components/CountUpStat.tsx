@@ -16,7 +16,12 @@ function numericParts(value: string) {
 
 export function CountUpStat({ value, delay = 0 }: { value: string; delay?: number }) {
   const element = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
+  const [shown, setShown] = useState(() => {
+    const parts = numericParts(value);
+    return parts && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? `${parts.prefix}${(0).toFixed(parts.decimals)}${parts.suffix}`
+      : value;
+  });
 
   useEffect(() => {
     const parts = numericParts(value);
@@ -29,7 +34,7 @@ export function CountUpStat({ value, delay = 0 }: { value: string; delay?: numbe
     let frame = 0;
     let start: number | null = null;
     let begun = false;
-    const duration = 1350;
+    const duration = 1900;
     const format = (n: number) => {
       const digits = n.toFixed(parts.decimals);
       const number = parts.grouping
@@ -44,16 +49,23 @@ export function CountUpStat({ value, delay = 0 }: { value: string; delay?: numbe
     const tick = (now: number) => {
       if (start === null) start = now + delay;
       const progress = Math.min(Math.max((now - start) / duration, 0), 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
       setShown(progress === 1 ? value : format(parts.number * eased));
       if (progress < 1) frame = requestAnimationFrame(tick);
     };
 
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || begun) return;
-      begun = true;
-      observer.disconnect();
-      frame = requestAnimationFrame(tick);
+      if (entry.isIntersecting && !begun) {
+        begun = true;
+        start = null;
+        frame = requestAnimationFrame(tick);
+      } else if (!entry.isIntersecting && begun) {
+        begun = false;
+        cancelAnimationFrame(frame);
+        setShown(format(0));
+      }
     }, { threshold: 0.2 });
 
     setShown(format(0));
