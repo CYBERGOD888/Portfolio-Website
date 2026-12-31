@@ -22,7 +22,7 @@ Scroll in either direction to move the hero layers, About landscape, skill orbit
 
 Choose **Customize → Hero & Theme → Kinetic** for the interactive Three.js scene. Drag the sculpture or focus it and use the arrow keys. The controls below it switch shapes. The scene follows the accent color, respects reduced motion and stops animating offscreen. The four portrait layouts remain available in the same panel.
 
-The Projects carousel rotates every six seconds. Drag or swipe to browse, or use the arrow keys with a gallery control focused. Open any portrait to see project details and press Escape to close. The illustrated covers follow the site theme and update with the project titles. To replace it for a project, set **Portrait cover URL** in **Edit Projects**. A portrait image with a 2:3 aspect ratio works best.
+The Projects gallery glides by one card every six seconds, even with a single project. Hover over the cards or focus a gallery control with the keyboard to pause. Drag, swipe or use the arrow keys to browse. Open any portrait to see project details and press Escape to close. Reduced motion disables automatic movement. The illustrated covers follow the site theme and update with the project titles. To replace a cover, set **Portrait cover URL** in **Edit Projects**. A portrait image with a 2:3 aspect ratio works best.
 
 The contact form opens a draft in the visitor's email app for them to send.
 

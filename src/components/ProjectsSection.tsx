@@ -27,6 +27,7 @@ export function ProjectsSection({
   const items = featured ? projects.filter(p => p.featured) : projects;
   const [target, setTarget] = useState(0);
   const [hover, setHover] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [viewing, setViewing] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -50,16 +51,6 @@ export function ProjectsSection({
     };
   }, []);
 
-  useEffect(() => {
-    if (!visible || hover || reduced || viewing || count < 2) return;
-    const timer = window.setInterval(() => {
-      const focus = document.activeElement;
-      if (section.current?.contains(focus) && focus?.matches(':focus-visible')) return;
-      if (!document.hidden) navigate(1);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [visible, hover, reduced, viewing, count, target]);
-
   function open(slot: number) {
     setTarget(slot);
     setViewing(true);
@@ -71,9 +62,12 @@ export function ProjectsSection({
   return (
     <section id="projects" ref={section} aria-label="Projects" aria-roledescription="carousel"
       className={`section showcase ${visible ? 'in-view' : ''}`}
+      onFocus={e => setKeyboardFocus(e.target.matches(':focus-visible'))}
+      onBlur={() => setKeyboardFocus(false)}
       onKeyDown={e => {
         if (count && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
           e.preventDefault();
+          setKeyboardFocus(true);
           navigate(e.key === 'ArrowLeft' ? -1 : 1);
         }
       }}>
@@ -99,8 +93,10 @@ export function ProjectsSection({
             View Project <ArrowRight size={17} />
           </button>
         </div>
-        <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
-          <ProjectRibbon items={items} target={target} reduced={reduced} select={setTarget} open={open} />
+        <div onPointerMove={e => { if (!hover && e.pointerType === 'mouse') setHover(true); }}
+          onPointerLeave={() => setHover(false)}>
+          <ProjectRibbon key={String(featured)} items={items} target={target} reduced={reduced}
+            paused={hover || keyboardFocus || viewing} select={setTarget} open={open} />
         </div>
         <div className="showcase-controls" data-scroll>
           <button type="button" className="gallery-arrow" aria-label="Previous project" onClick={() => navigate(-1)}>

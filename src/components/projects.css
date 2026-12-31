@@ -176,11 +176,14 @@
     radial-gradient(1px 1px at 75% 78%,var(--ink),transparent);
   background-size: 71px 65px,43px 57px;
   mask-image: radial-gradient(ellipse,black 30%,transparent 71%);
-  animation: dust 10s linear infinite;
+  animation: dust 5s ease-in-out infinite alternate;
 }
 .showcase:not(.in-view) .ribbon-beam::before { animation-play-state: paused; }
-@keyframes copy-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
-@keyframes dust { to { background-position: 0 -65px,0 -57px; } }
+@keyframes copy-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes dust {
+  from { transform: translateY(6%); opacity: .4; }
+  to { transform: translateY(-6%); opacity: 1; }
+}
 .showcase-controls, .project-picks { display: flex; align-items: center; justify-content: center; }
 .showcase-controls { position: relative; width: min(92%,1110px); margin: -1.2vw auto 14px; gap: 2vw; }
 .project-picks { flex: 1; gap: 2vw; min-width: 0; }
