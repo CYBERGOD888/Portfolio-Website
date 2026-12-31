@@ -1,7 +1,6 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { ChevronDown, Pencil } from 'lucide-react';
 import type { ExperienceItem } from '../types/portfolio';
-import { Reveal } from './Reveal';
 
 interface ExperienceSectionProps {
   experience: ExperienceItem[];
@@ -16,8 +15,8 @@ export function ExperienceSection({ experience, title, motion = true, edit }: Ex
   return (
     <section id="experience" className={`section career-section ${motion ? '' : 'motion-off'}`}>
       <div className="container">
-        <div className="section-header-row">
-          <div>
+        <div className="section-header-row" data-scroll>
+          <div className="scroll-in">
             <span className="section-eyebrow">Career</span>
             <h2 className="section-title">{title?.trim() || 'Experience'}</h2>
           </div>
@@ -25,13 +24,13 @@ export function ExperienceSection({ experience, title, motion = true, edit }: Ex
         </div>
         {!experience.length && <p className="project-desc">No roles added yet.</p>}
         <div className="career-track">
-          {experience.map((item, i) => {
+          {experience.map(item => {
             const expanded = active === item.id;
             const tools = item.tools?.split(',').map(t => t.trim()).filter(Boolean);
-            return <Reveal key={item.id} className="career-entry" delay={Math.min(i*85,340)}>
-              <article className={expanded ? 'expanded' : ''} style={{ '--delay': Math.min(i*85,340)+'ms' } as CSSProperties}>
-                <span className="career-period">{item.period}</span>
-                <div className="career-panel">
+            return <div key={item.id} className="career-entry" data-scroll="role">
+              <article className={expanded ? 'expanded' : ''}>
+                <span className="career-period scroll-in">{item.period}</span>
+                <div className="career-panel scroll-in">
                   <h3>
                     <button onClick={() => setOpen(expanded ? null : item.id)}
                       aria-expanded={expanded} aria-controls={`role-${item.id}`}>
@@ -49,7 +48,7 @@ export function ExperienceSection({ experience, title, motion = true, edit }: Ex
                   </div>
                 </div>
               </article>
-            </Reveal>;
+            </div>;
           })}
         </div>
       </div>

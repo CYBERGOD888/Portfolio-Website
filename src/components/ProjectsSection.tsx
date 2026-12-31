@@ -85,9 +85,9 @@ export function ProjectsSection({
         {import.meta.env.DEV && !previewMode && <button type="button" onClick={onManageProjects}><Pencil size={13} />Edit Projects</button>}
       </div>
       {selected ? <>
-        <div className="showcase-intro">
-          <p className="section-eyebrow showcase-kicker">Selected Projects <span>{String(index+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span></p>
-          <div className="showcase-stack" aria-live={reduced ? 'polite' : 'off'}>
+        <div className="showcase-intro" data-scroll>
+          <p className="section-eyebrow showcase-kicker scroll-in">Selected Projects <span>{String(index+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span></p>
+          <div className="showcase-stack scroll-in" aria-live={reduced ? 'polite' : 'off'}>
             {items.map(item => (
               <div key={item.id} className="showcase-copy" aria-hidden={selected !== item}>
                 <h2>{item.title}</h2>
@@ -95,18 +95,18 @@ export function ProjectsSection({
               </div>
             ))}
           </div>
-          <button type="button" className="btn btn-primary showcase-link" onClick={() => open(target)}>
+          <button type="button" className="btn btn-primary showcase-link scroll-in" onClick={() => open(target)}>
             View Project <ArrowRight size={17} />
           </button>
         </div>
         <div onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)}>
           <ProjectRibbon items={items} target={target} reduced={reduced} select={setTarget} open={open} />
         </div>
-        <div className="showcase-controls">
+        <div className="showcase-controls" data-scroll>
           <button type="button" className="gallery-arrow" aria-label="Previous project" onClick={() => navigate(-1)}>
             <ChevronLeft size={19} />
           </button>
-          <div className="project-picks">
+          <div className="project-picks scroll-in">
             {positions.map(offset => {
               const item = items[wrap(target + offset, count)];
               return (
@@ -122,8 +122,8 @@ export function ProjectsSection({
             <ChevronRight size={19} />
           </button>
         </div>
-      </> : <div className="showcase-empty">
-        <h2>{featured ? 'No featured projects' : 'No projects yet'}</h2>
+      </> : <div className="showcase-empty" data-scroll>
+        <h2 className="scroll-in">{featured ? 'No featured projects' : 'No projects yet'}</h2>
         {featured && <button className="btn btn-primary showcase-link" onClick={() => setFeatured(false)}>Show all projects</button>}
       </div>}
       <dialog ref={dialog} className="project-dialog" aria-label="Project gallery"

@@ -75,7 +75,7 @@ export function ProfileCard({ data }: { data: PortfolioData }) {
     e.currentTarget.style.setProperty('--pan', `${x * 16}px`);
   }
   return (
-    <div className="about-profile" onPointerMove={tilt} onPointerLeave={e => e.currentTarget.removeAttribute('style')}>
+    <div className="about-profile scroll-in" onPointerMove={tilt} onPointerLeave={e => e.currentTarget.removeAttribute('style')}>
       <div className="profile-tilt">
         <button className="profile-switch" type="button" onClick={() => setCode(!code)}>
           {code ? <IdCard size={16} /> : <Code2 size={16} />}

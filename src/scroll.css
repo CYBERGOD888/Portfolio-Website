@@ -1,0 +1,94 @@
+/* The scroll anchors stay in normal flow. Only their contents move. */
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell {
+    --rise: clamp(22px, 4.5vh, 48px);
+    --side: clamp(12px, 3vw, 38px);
+  }
+
+  .scroll-in {
+    --remaining: clamp(0, (1 - var(--enter, 1)) * (1 + var(--stagger, 0)), 1);
+    --recede: clamp(0, (var(--travel, 0) - .62) * 3, 1);
+    opacity: calc(1 - .82 * var(--remaining) - .42 * var(--recede));
+    translate: calc(var(--shift, 0px) * var(--remaining))
+      calc(var(--lift, var(--rise)) * (var(--remaining) - .4 * var(--recede)));
+  }
+  .scroll-in:focus-visible, .scroll-in:has(:focus-visible) { --remaining: 0; --recede: 0; }
+  .motion-off [data-scroll] {
+    --enter: 1 !important;
+    --travel: 0 !important;
+    --rail-fill: 1 !important;
+  }
+
+  /* Independent depth for the backdrop, foreground, and portrait. */
+  .hero-bg-3d-enabled {
+    --depth: var(--hero-scroll, 0);
+    --hero-scroll-y: calc(95px * var(--depth));
+    --hero-scroll-z: calc(-80px - 140px * var(--depth));
+    --hero-scroll-rx: calc(8deg * var(--depth));
+    --hero-scroll-scale: calc(1.1 + .14 * var(--depth));
+  }
+  .hero-bg-3d-enabled > .container {
+    translate: 0 calc(36px * var(--depth));
+    scale: calc(1 - .065 * var(--depth));
+    transform-origin: 50% 65%;
+  }
+  .hero-bg-3d-enabled :is(.hero-editorial-visual, .hero-visual, .object-stage, .hero-inline-pfp) {
+    translate: 0 calc(-1 * var(--rise) * var(--depth));
+    scale: calc(1 + .065 * var(--depth));
+  }
+  .hero-bg-3d-enabled .hero-glow { translate: 0 calc(96px * var(--depth)); }
+
+  .stat-card { --lift: 22px; }
+  .stat-icon {
+    rotate: calc(-24deg * var(--remaining));
+    scale: calc(1 - .2 * var(--remaining));
+  }
+  .section-eyebrow::before {
+    transform-origin: left;
+    transform: scaleX(var(--enter, 1));
+  }
+  .about-story { --shift: calc(-.7 * var(--side)); }
+  .about-profile {
+    --stagger: .25;
+    transform: perspective(1100px) rotateY(calc(-13deg * var(--remaining))) scale(calc(1 - .07 * var(--remaining)));
+  }
+  .profile-sun { translate: 0 calc(-58px * var(--travel, 0)); }
+  .profile-stars {
+    translate: 0 calc(-17px * var(--travel, 0));
+    opacity: calc(.72 + .28 * var(--travel, 0));
+  }
+  .profile-landscape > path { translate: 0 calc(-8px * var(--travel, 0)); }
+
+  /* Counter-rotate the orbit buttons so the icons stay upright. */
+  .filter-pills { --stagger: .3; }
+  .skill-system { scale: calc(.83 + .17 * var(--enter, 1)); }
+  .skill-ring { --turn: calc(72deg * var(--travel, 0)); rotate: var(--turn); }
+  .skill-ring.inner { --turn: calc(-110deg * var(--travel, 0)); }
+  .satellite { rotate: calc(-1 * var(--turn)); }
+  .skill-choice {
+    --lift: 0px;
+    scale: calc(1 - .12 * var(--remaining));
+    transform-origin: left center;
+  }
+  .skill-choice:nth-child(even) { transform-origin: right center; }
+
+  .showcase-stack { --stagger: .18; }
+  .showcase-link { --stagger: .38; transition-property: transform, background; }
+  .ribbon-track {
+    --unfold: calc(1 - var(--enter, 1));
+    opacity: calc(1 - .72 * var(--unfold));
+    transform: perspective(1300px) translateY(calc(var(--rise) * var(--unfold)))
+      rotateX(calc(-10deg * var(--travel, 0))) scale(calc(1 - .12 * var(--unfold)));
+  }
+  .ribbon-beam {
+    transform: translateX(calc(9vw * var(--travel, 0))) scaleY(var(--enter, 1));
+  }
+
+  .career-period { --shift: calc(-.55 * var(--side)); --lift: 12px; }
+  .career-panel { --stagger: .2; --shift: var(--side); --lift: 16px; }
+  .career-entry article::before { transform: scaleY(var(--rail-fill, 1)); }
+  .career-entry article::after { scale: var(--enter, 1); }
+  .contact-info .scroll-in { --shift: calc(-.6 * var(--side)); }
+  .contact-form { --stagger: .35; --lift: calc(1.4 * var(--rise)); }
+  .footer-inner { --lift: 14px; }
+}

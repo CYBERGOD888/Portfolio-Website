@@ -95,7 +95,7 @@ export function ProjectRibbon({ items, target, reduced, select, open }: RibbonPr
 
   const middle = Math.round(position);
   return (
-    <div className="ribbon-window">
+    <div className="ribbon-window" data-scroll>
       <div ref={strip} className="ribbon-track" onPointerDown={down} onPointerMove={move}
         onPointerUp={release} onPointerCancel={release}
         onLostPointerCapture={e => { if (e.target === e.currentTarget) release(e); }}

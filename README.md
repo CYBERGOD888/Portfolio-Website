@@ -1,6 +1,6 @@
 # Interactive Portfolio Website
 
-A responsive developer portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**, featuring a live in-browser Customizer, iOS 18 glassmorphism, 3D Hero Motion UI, PFP image cropper with auto edge-blending, and repeatable scroll reveal animations.
+A responsive developer portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**, with a local customizer, interactive 3D hero, portrait cropper, and scroll-linked motion.
 
 ## Public site and local admin
 
@@ -17,6 +17,8 @@ To edit the site, run `npm run admin` in Command Prompt. If your dev server is a
 Drafts stay in browser storage after sign-out. Use the same browser profile, host and port to recover earlier edits. To move drafts, export and import JSON under **Contact & Data**. Use a trusted computer and keep the development server local. The production build excludes the admin screen and has no write API.
 
 ## Exploring the portfolio
+
+Scroll in either direction to move the hero layers, About landscape, skill orbits, project ribbon and experience timeline. The section entrances follow scroll position. Stat counters finish counting even when scrolling stops. The system's reduced motion preference disables these effects, and the admin motion settings for the hero, skills and experience apply individually.
 
 Choose **Customize → Hero & Theme → Kinetic** for the interactive Three.js scene. Drag the sculpture or focus it and use the arrow keys. The controls below it switch shapes. The scene follows the accent color, respects reduced motion and stops animating offscreen. The four portrait layouts remain available in the same panel.
 

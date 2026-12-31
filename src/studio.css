@@ -168,7 +168,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-eyebrow { color: var(--ink); font-size: .72rem; letter-spacing: .13em; }
 .section-eyebrow::before { content: ''; display: inline-block; width: 23px; height: 1px; background: currentColor; vertical-align: middle; margin-right: .7rem; }
 .section-title { line-height: 1.22; font-size: clamp(2rem,3.2vw,2.8rem); letter-spacing: -.055em; font-weight: 650; }
-.about-container .reveal-blur { display: grid; grid-template-columns: 1.08fr 1fr; gap: 8%; align-items: center; }
+.about-layout { display: grid; grid-template-columns: 1.08fr 1fr; gap: 8%; align-items: center; }
+.about-layout > div, .contact-grid > div { min-width: 0; }
 .about-story { min-width: 0; overflow-wrap: anywhere; }
 .about-story .section-title { text-wrap: balance; margin: .55rem 0 1.35rem; }
 .about-story em { font: italic 1.12em 'Playfair Display', Georgia, serif; color: var(--ink); letter-spacing: -.04em; }
@@ -241,7 +242,7 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   .navbar-inner { height: 66px; gap: .2rem; }
   .nav-actions { gap: 2px; }
   .hero-kinetic { padding: 46px 0 32px; }
-  .hero-kinetic .hero-container, .about-container .reveal-blur { grid-template-columns: 1fr; gap: 1.25rem; }
+  .hero-kinetic .hero-container, .about-layout { grid-template-columns: 1fr; gap: 1.25rem; }
   .hero-kinetic .hero-content { text-align: center; }
   .hero-kinetic .hero-badge-row, .hero-kinetic .hero-meta, .hero-kinetic .hero-actions { justify-content: center; }
   .hero-kinetic .hero-tagline { margin-inline: auto; margin-bottom: 1.4rem; }
@@ -278,7 +279,7 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hero-anim,.reveal-blur { opacity: 1; transform: none !important; filter: none; }
+  .hero-anim { opacity: 1; transform: none !important; filter: none; }
   .hero-container,.hero-visual,.hero-editorial-visual,.hero-magnetic { transform: none !important; }
   .open-project .art-window { transform: none !important; }
 }

@@ -251,7 +251,6 @@
   z-index: 0;
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-bg-3d-enabled .hero-bg-3d-wrap {
@@ -288,7 +287,6 @@
     calc(var(--hero-py, 0px) * -0.4 + var(--hero-scroll-y, 0px) * 0.45),
     -30px
   );
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -1824,28 +1822,6 @@
   box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
-/* Global Motion-Blur Scroll Reveal */
-.reveal-blur {
-  opacity: 0;
-  transform: translateY(26px) scale(0.98);
-  filter: blur(10px);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
-    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
-  will-change: opacity, transform, filter;
-}
-
-.reveal-blur.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-}
-
 @keyframes heroGlowFloat {
   0% {
     transform: translateX(-50%) translateY(0) scale(1);
@@ -1958,8 +1934,7 @@
   .hero-cta-primary::after,
   .hero-cta-secondary,
   .hero-cta-arrow,
-  .availability-dot::after,
-  .reveal-blur {
+  .availability-dot::after {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

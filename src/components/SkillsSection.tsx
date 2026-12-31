@@ -1,7 +1,6 @@
 import { useRef, useState, type CSSProperties } from 'react';
 import { Atom, Boxes, Braces, Code2, Container, Database, Figma, GitBranch, Network, Pencil, Server, Terminal, Wind } from 'lucide-react';
 import type { SkillItem } from '../types/portfolio';
-import { Reveal } from './Reveal';
 
 interface SkillsSectionProps {
   skills: SkillItem[];
@@ -34,12 +33,12 @@ export function SkillsSection({ skills, title, motion = true, edit }: SkillsSect
   return (
     <section id="skills" className={`section tech-section ${motion ? '' : 'motion-off'}`}>
       <div className="container">
-        <div className="section-header-row">
-          <div>
+        <div className="section-header-row" data-scroll>
+          <div className="scroll-in">
             <span className="section-eyebrow">Tech Stack</span>
             <h2 className="section-title">{title?.trim() || 'Skills & Tools'}</h2>
           </div>
-          <div className="filter-pills" role="group" aria-label="Filter skills by category">
+          <div className="filter-pills scroll-in" role="group" aria-label="Filter skills by category">
             {[null, ...categories].map(cat => (
               <button key={cat ?? ''} type="button" aria-pressed={active === cat}
                 className={`filter-pill ${active === cat ? 'active' : ''}`}
@@ -50,8 +49,8 @@ export function SkillsSection({ skills, title, motion = true, edit }: SkillsSect
             {import.meta.env.DEV && edit && <button className="icon-btn" aria-label="Edit skills" title="Edit skills" onClick={edit}><Pencil size={15} /></button>}
           </div>
         </div>
-        {selected ? <Reveal className="skill-console">
-          <div className="skill-space">
+        {selected ? <div className="skill-console">
+          <div className="skill-space" data-scroll>
             <div className="skill-system" role="group" aria-label="Skill orbit">
               {rings.map((ring, r) => (
                 <div className={`skill-ring ${rings.length === 2 && r === 0 ? 'inner' : ''}`} key={r}>
@@ -75,18 +74,18 @@ export function SkillsSection({ skills, title, motion = true, edit }: SkillsSect
               <p>{selected.note?.trim() || selected.category}</p>
             </div>
           </div>
-          <div className="skill-list" key={active} role="group" aria-label="Explore a skill">
+          <div className="skill-list" key={active} role="group" aria-label="Explore a skill" data-scroll>
             {visible.map((skill,i) => {
               const Icon = symbol(skill);
-              return <button key={skill.id} className="skill-choice" aria-pressed={skill === selected}
-                style={{ '--delay': Math.min(i * 48, 420) + 'ms' } as CSSProperties}
+              return <button key={skill.id} className="skill-choice scroll-in" aria-pressed={skill === selected}
+                style={{ '--stagger': Math.min(i * .1, .9) } as CSSProperties}
                 onClick={() => setChoice(skill.id)}>
                 <Icon size={22} />
                 <span><strong>{skill.name}</strong><small>{skill.category}</small></span>
               </button>;
             })}
           </div>
-        </Reveal> : <p className="project-desc">No skills added yet.</p>}
+        </div> : <p className="project-desc">No skills added yet.</p>}
       </div>
     </section>
   );

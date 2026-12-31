@@ -25,48 +25,6 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
     };
   }, []);
 
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || hero.background3dMotion === false || kinetic) {
-      el.style.setProperty('--hero-scroll-y', '0px');
-      el.style.setProperty('--hero-scroll-z', '-80px');
-      el.style.setProperty('--hero-scroll-rx', '0deg');
-      el.style.setProperty('--hero-scroll-scale', '1.1');
-      return;
-    }
-
-    let scrollRaf = 0;
-
-    const updateScroll3d = () => {
-      const height = Math.max(1, el.offsetHeight);
-      const progress = Math.min(1, Math.max(0, window.scrollY / height));
-      el.style.setProperty('--hero-scroll-y', `${(progress * 95).toFixed(2)}px`);
-      el.style.setProperty('--hero-scroll-z', `${(-80 - progress * 140).toFixed(2)}px`);
-      el.style.setProperty('--hero-scroll-rx', `${(progress * 8).toFixed(2)}deg`);
-      el.style.setProperty('--hero-scroll-scale', `${(1.1 + progress * 0.14).toFixed(3)}`);
-      scrollRaf = 0;
-    };
-
-    const onScroll = () => {
-      if (!scrollRaf) {
-        scrollRaf = requestAnimationFrame(updateScroll3d);
-      }
-    };
-
-    updateScroll3d();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (scrollRaf) cancelAnimationFrame(scrollRaf);
-    };
-  }, [hero.background3dMotion, kinetic]);
-
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     const el = heroRef.current;
     if (!el) return;
@@ -184,6 +142,7 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
   return (
     <section
       ref={heroRef}
+      data-scroll="hero"
       id="top"
       className={`hero hero-${hero.layout} ${hasBg ? 'hero-has-bg' : ''} ${
         useGlass ? 'hero-glass-enabled' : ''

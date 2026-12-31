@@ -167,7 +167,6 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 40%, white);
   box-shadow: 0 0 5px 1px var(--accent),0 0 18px 6px var(--glow),0 0 52px 22px var(--wash);
-  animation: beam 4.8s ease-in-out infinite;
 }
 .ribbon-beam::before {
   content: '';
@@ -179,14 +178,8 @@
   mask-image: radial-gradient(ellipse,black 30%,transparent 71%);
   animation: dust 10s linear infinite;
 }
-.showcase:not(.in-view) .ribbon-beam, .showcase:not(.in-view) .ribbon-beam::before { animation-play-state: paused; }
-.showcase.in-view .ribbon-track { animation: ribbon-in .95s cubic-bezier(.18,.78,.2,1); }
-@keyframes ribbon-in { from { opacity: 0; transform: scale(.87) translateY(35px); } }
+.showcase:not(.in-view) .ribbon-beam::before { animation-play-state: paused; }
 @keyframes copy-in { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
-@keyframes beam {
-  0%,100% { transform: translateX(-3vw) scaleY(.96); opacity: .75; }
-  50% { transform: translateX(3vw); opacity: 1; }
-}
 @keyframes dust { to { background-position: 0 -65px,0 -57px; } }
 .showcase-controls, .project-picks { display: flex; align-items: center; justify-content: center; }
 .showcase-controls { position: relative; width: min(92%,1110px); margin: -1.2vw auto 14px; gap: 2vw; }

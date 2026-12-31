@@ -3,6 +3,7 @@ import { SlidersHorizontal } from 'lucide-react';
 import { publicPortfolio } from './data/publicPortfolio';
 import type { PortfolioData } from './types/portfolio';
 import './career.css';
+import './scroll.css';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { StatsAndAbout } from './components/StatsAndAbout';
@@ -80,8 +81,8 @@ export function Portfolio({ data, onToggleTheme, onTogglePreview, edit }: Portfo
         {data.sections.contact && <ContactSection data={data} />}
       </main>
 
-      <footer className="footer">
-        <div className="container footer-inner">
+      <footer className="footer" data-scroll>
+        <div className="container footer-inner scroll-in">
           <span>
             &copy; {new Date().getFullYear()} {data.hero.name || 'Portfolio'}. Built with
             React &amp; TypeScript.
