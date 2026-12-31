@@ -3,6 +3,7 @@ import { ArrowRight, ArrowDownRight, ArrowUpRight, Mail, MapPin, Github, Linkedi
 import type { PortfolioData } from '../types/portfolio';
 import { Sculpture } from './Sculpture';
 import { PaperPortrait } from './PaperPortrait';
+import { GlassOrbit } from './GlassOrbit';
 
 interface HeroProps {
   data: PortfolioData;
@@ -239,10 +240,12 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
                     onError={() => setImgFailed(true)} />
                 ) : renderAvatar('hero-editorial-portrait')}
               </div>
-              <svg className="portrait-pencil" viewBox="0 0 600 630" fill="none" aria-hidden="true">
-                <path d="M82 346C-62 459 53 481 269 406 462 338 638 216 574 191 565 188 548 187 518 191M53 375C-59 491 239 428 436 323" />
-                <path d="M483 294q31-19 22-53 10 31 42 24-34 13-23 51-12-35-41-22Z" fill="currentColor" />
-              </svg>
+              {data.liquidGlass !== false ? <GlassOrbit /> : (
+                <svg className="portrait-pencil" viewBox="0 0 600 630" fill="none" aria-hidden="true">
+                  <path d="M82 346C-62 459 53 481 269 406 462 338 638 216 574 191 565 188 548 187 518 191M53 375C-59 491 239 428 436 323" />
+                  <path d="M483 294q31-19 22-53 10 31 42 24-34 13-23 51-12-35-41-22Z" fill="currentColor" />
+                </svg>
+              )}
               {portraitActive && data.skills.length > 0 && (
                 <div className="hero-portrait-hud" onClick={(e) => e.stopPropagation()}>
                   {data.skills.slice(0, 4).map((skill) => (
@@ -321,7 +324,7 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
               {hero.secondaryCtaLabel && (
                 <a
                   href={hero.secondaryCtaHref || '#contact'}
-                  className={`btn btn-secondary hero-cta-secondary hero-magnetic ${
+                  className={`btn btn-secondary hero-cta-secondary hero-magnetic glass-control ${
                     hero.layout === 'editorial' ? 'btn-pill' : ''
                   }`}
                   onMouseMove={handleMagneticMove}

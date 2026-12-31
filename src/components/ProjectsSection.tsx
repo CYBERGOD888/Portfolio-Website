@@ -88,7 +88,7 @@ export function ProjectsSection({
             {items.map(item => (
               <div key={item.id} className="showcase-copy" aria-hidden={selected !== item}>
                 <h2>{item.title}</h2>
-                <p>{item.description}</p>
+                <p>{item.caption?.trim() || item.description}</p>
               </div>
             ))}
           </div>
@@ -102,7 +102,7 @@ export function ProjectsSection({
             paused={hover || keyboardFocus || viewing} select={setTarget} open={open} />
         </div>
         <div className="showcase-controls" data-scroll>
-          <button type="button" className="gallery-arrow" aria-label={count > 1 ? 'Previous project' : 'Previous cover'} onClick={() => navigate(-1)}>
+          <button type="button" className="gallery-arrow glass-control" aria-label={count > 1 ? 'Previous project' : 'Previous cover'} onClick={() => navigate(-1)}>
             <ChevronLeft size={19} />
           </button>
           <div className="project-picks scroll-in">
@@ -117,7 +117,7 @@ export function ProjectsSection({
               );
             })}
           </div>
-          <button type="button" className="gallery-arrow" aria-label={count > 1 ? 'Next project' : 'Next cover'} onClick={() => navigate(1)}>
+          <button type="button" className="gallery-arrow glass-control" aria-label={count > 1 ? 'Next project' : 'Next cover'} onClick={() => navigate(1)}>
             <ChevronRight size={19} />
           </button>
         </div>
@@ -125,7 +125,7 @@ export function ProjectsSection({
         <h2 className="scroll-in">{featured ? 'No featured projects' : 'No projects yet'}</h2>
         {featured && <button className="btn btn-primary showcase-link" onClick={() => setFeatured(false)}>Show all projects</button>}
       </div>}
-      <dialog ref={dialog} className="project-dialog" aria-label="Project gallery"
+      <dialog ref={dialog} className="project-dialog glass-pane" aria-label="Project gallery"
         onClose={() => setViewing(false)}
         onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         {selected && <article>

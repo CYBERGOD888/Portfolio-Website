@@ -38,7 +38,7 @@ export function SkillsSection({ skills, title, motion = true, edit }: SkillsSect
             <span className="section-eyebrow">What I use</span>
             <h2 className="section-title">{title?.trim() || 'Skills & Tools'}</h2>
           </div>
-          <div className="filter-pills scroll-in" role="group" aria-label="Filter skills by category">
+          <div className="filter-pills scroll-in glass-pane" role="group" aria-label="Filter skills by category">
             {[null, ...categories].map(cat => (
               <button key={cat ?? ''} type="button" aria-pressed={active === cat}
                 className={`filter-pill ${active === cat ? 'active' : ''}`}
@@ -57,7 +57,7 @@ export function SkillsSection({ skills, title, motion = true, edit }: SkillsSect
                   {ring.map((skill, i) => {
                     const Icon = symbol(skill);
                     const angle = i * 2 * Math.PI / ring.length;
-                    return <button type="button" key={skill.id} className="satellite" title={skill.name}
+                    return <button type="button" key={skill.id} className="satellite glass-control" title={skill.name}
                       aria-label={`Select ${skill.name}`} onClick={e => {
                         setChoice(skill.id);
                         if (e.detail === 0) core.current?.focus({ preventScroll: true });

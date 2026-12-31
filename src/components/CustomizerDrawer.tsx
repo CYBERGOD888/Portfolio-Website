@@ -535,6 +535,15 @@ export function CustomizerDrawer({
                   )}
 
                   <label className="checkbox-field">
+                    <input type="checkbox" checked={data.liquidGlass !== false}
+                      onChange={e => {
+                        const liquidGlass = e.target.checked;
+                        onUpdate(prev => ({ ...prev, liquidGlass }));
+                      }} />
+                    <span>Liquid glass across the site</span>
+                  </label>
+
+                  <label className="checkbox-field">
                     <input
                       type="checkbox"
                       checked={data.hero.glassmorphism}
@@ -542,7 +551,7 @@ export function CustomizerDrawer({
                         updateHero('glassmorphism', e.target.checked)
                       }
                     />
-                    <span>Frosted glass panel</span>
+                    <span>Frosted panel behind the entire hero</span>
                   </label>
 
                   <label className="field range-field">
@@ -558,10 +567,10 @@ export function CustomizerDrawer({
                     />
                   </label>
 
-                  {data.hero.glassmorphism && (
+                  {(data.liquidGlass !== false || data.hero.glassmorphism) && (
                     <div className="field-row">
                       <label className="field range-field">
-                        <span>Glass Frosted Blur ({data.hero.glassBlur ?? 24}px)</span>
+                        <span>Glass blur ({data.hero.glassBlur ?? 24}px)</span>
                         <input
                           type="range"
                           min={0}
@@ -574,7 +583,7 @@ export function CustomizerDrawer({
                       </label>
                       <label className="field range-field">
                         <span>
-                          Glass Opacity ({Math.round((data.hero.glassTintOpacity ?? 0.48) * 100)}%)
+                          Glass tint ({Math.round((data.hero.glassTintOpacity ?? 0.48) * 100)}%)
                         </span>
                         <input
                           type="range"
@@ -927,7 +936,13 @@ export function CustomizerDrawer({
                     />
                   </label>
                   <label className="field">
-                    <span>Description</span>
+                    <span>Gallery caption (optional)</span>
+                    <input type="text" value={proj.caption ?? ''}
+                      placeholder="Defaults to the full description"
+                      onChange={e => updateProject(proj.id, { caption: e.target.value })} />
+                  </label>
+                  <label className="field">
+                    <span>Project description</span>
                     <textarea
                       rows={2}
                       value={proj.description}

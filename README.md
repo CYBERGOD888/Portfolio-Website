@@ -18,6 +18,8 @@ Drafts stay in browser storage after sign-out. Use the same browser profile, hos
 
 ## Exploring the portfolio
 
+Under **Customize → Hero & Theme → Background & motion**, use **Liquid glass across the site** for the floating navigation, reflective controls and glass lenses on the editorial portrait. The blur and tint sliders also apply to the optional full hero panel. Turn the site-wide switch off to return to the original line drawing and flat controls.
+
 The navigation, landing page and sections share a responsive 12-column grid. The editorial layout pairs the name with a paper cutout of the uploaded portrait. A transparent portrait works best. Turn **Paper burn on portrait** on or off under **Customize → Hero & Theme → Background & motion**. The effect reveals the portrait on entry and follows your scroll. Visitors who prefer reduced motion see the finished cutout immediately.
 
 Scroll in either direction to move the hero layers, About landscape, skill orbits, project ribbon and experience timeline. The section entrances follow scroll position. Stat counters finish counting even when scrolling stops. The system's reduced motion preference disables these effects, and the admin motion settings for the hero, skills and experience apply individually.
@@ -26,7 +28,7 @@ Choose **Customize → Hero & Theme → Kinetic** for the interactive Three.js s
 
 The Projects gallery glides by one card every six seconds, even with a single project. Hover over the cards or focus a gallery control with the keyboard to pause. Drag, swipe or use the arrow keys to browse. Open any portrait to see project details and press Escape to close. Reduced motion disables automatic movement. The illustrated covers follow the site theme and update with the project titles. To replace a cover, set **Portrait cover URL** in **Edit Projects**. A portrait image with a 2:3 aspect ratio works best.
 
-Projects with “portfolio” in the title use a series of illustrations based on the current portrait, initials, background and accent. A custom portrait cover takes priority.
+Projects with “portfolio” in the title use a series of illustrations based on the current portrait, initials, background and accent. A custom portrait cover takes priority. The optional **Gallery caption** provides a short introduction above the artwork. **View Project** always opens the full description.
 
 The contact form opens a draft in the visitor's email app for them to send.
 
@@ -37,7 +39,7 @@ The Open Source Stars stat reads the sum of stars on public, non-fork repositori
 ```bash
 npm install
 npm run dev
-node --test tests/admin.test.mjs
+node --test tests/admin.test.mjs tests/glass.test.mjs
 ```
 
 ## Production Build

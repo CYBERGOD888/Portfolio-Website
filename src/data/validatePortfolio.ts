@@ -24,8 +24,9 @@ export function validPortfolio(value: unknown): value is PortfolioData {
     && ['editorial','split','minimal','kinetic','centered'].includes(data.hero.layout)
     && ['ring','spotlight','dot','off'].includes(data.cursorStyle)
     && [data.skillsTitle, data.experienceTitle].every(optionalString)
-    && [data.skillsMotion, data.experienceMotion, data.hero.paperBurn].every(v => v === undefined || typeof v === 'boolean')
+    && [data.skillsMotion, data.experienceMotion, data.hero.paperBurn, data.liquidGlass]
+      .every(v => v === undefined || typeof v === 'boolean')
     && data.skills.every(s => optionalString(s.note))
     && data.experience.every(e => optionalString(e.tools))
-    && data.projects.every(p => optionalString(p.coverUrl));
+    && data.projects.every(p => optionalString(p.coverUrl) && optionalString(p.caption));
 }

@@ -12,7 +12,7 @@ test('only a local authenticated admin can save a public snapshot', async t => {
   await mkdir(join(root, 'src/data'), { recursive: true });
   const file = join(root, 'src/data/published.json');
   const vite = await createServer({
-    configFile: false, server: { middlewareMode: true, hmr: false, watch: null },
+    configFile: false, server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     optimizeDeps: { noDiscovery: true },
   });
   t.after(() => vite.close());
@@ -62,9 +62,15 @@ test('only a local authenticated admin can save a public snapshot', async t => {
     ...defaultPortfolio, hero: { ...defaultPortfolio.hero, layout: 'editorial', paperBurn },
   });
   assert.equal((await send('save', withBurn('off'), session)).status, 400);
+  assert.equal((await send('save', { ...defaultPortfolio, liquidGlass: 'false' }, session)).status, 400);
+  const withCaption = caption => [{ ...defaultPortfolio.projects[0], caption }];
+  assert.equal((await send('save', { ...defaultPortfolio, projects: withCaption(42) }, session)).status, 400);
   await assert.rejects(readFile(file), { code: 'ENOENT' });
   assert.equal((await send('save', withBurn(true), session)).status, 200);
-  const data = { ...withBurn(false), experienceMotion: false, skillsTitle: 'Updated' };
+  const data = {
+    ...withBurn(false), liquidGlass: false, experienceMotion: false,
+    skillsTitle: 'Updated', projects: withCaption('A short introduction'),
+  };
   assert.equal((await send('save', data, session)).status, 200);
   assert.equal((await send('logout', {}, session)).status, 200);
   assert.equal((await send('save', defaultPortfolio, session)).status, 401);

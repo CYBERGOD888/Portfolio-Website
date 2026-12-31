@@ -18,6 +18,7 @@ export interface SkillItem {
 export interface ProjectItem {
   id: string;
   title: string;
+  caption?: string;
   description: string;
   tags: string[];
   liveUrl: string;
@@ -79,6 +80,7 @@ export interface HeroConfig {
 
 export interface PortfolioData {
   hero: HeroConfig;
+  liquidGlass?: boolean;
   githubStarsUsername: string;
   autoGithubStars: boolean;
   theme: ThemeMode;

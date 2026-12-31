@@ -30,7 +30,7 @@ export function ExperienceSection({ experience, title, motion = true, edit }: Ex
             return <div key={item.id} className="career-entry" data-scroll="role">
               <article className={expanded ? 'page-grid expanded' : 'page-grid'}>
                 <span className="career-period scroll-in">{item.period}</span>
-                <div className="career-panel scroll-in">
+                <div className="career-panel scroll-in glass-pane">
                   <h3>
                     <button onClick={() => setOpen(expanded ? null : item.id)}
                       aria-expanded={expanded} aria-controls={`role-${item.id}`}>

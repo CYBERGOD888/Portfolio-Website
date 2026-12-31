@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, X, Sun, Moon, SlidersHorizontal, Eye, ArrowUpRight } from 'lucide-react';
 import type { PortfolioData } from '../types/portfolio';
 
@@ -19,6 +19,32 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [current, setCurrent] = useState('#top');
+  const nav = useRef<HTMLElement>(null);
+  const glass = data.liquidGlass !== false;
+
+  useLayoutEffect(() => {
+    const links = nav.current;
+    if (!glass || !links) return;
+    const lens = links.querySelector<HTMLElement>('.nav-lens')!;
+    const place = () => {
+      const link = links.querySelector<HTMLElement>(':focus-visible')
+        ?? links.querySelector<HTMLElement>('.nav-link:hover')
+        ?? links.querySelector<HTMLElement>('[aria-current]');
+      lens.style.opacity = link ? '1' : '0';
+      if (!link) return;
+      lens.style.width = link.offsetWidth + 'px';
+      lens.style.transform = `translateX(${link.offsetLeft}px)`;
+    };
+    const observer = new ResizeObserver(place);
+    links.querySelectorAll('a').forEach(link => observer.observe(link));
+    const events = ['pointerover', 'pointerleave', 'focusin', 'focusout'];
+    events.forEach(event => links.addEventListener(event, place));
+    place();
+    return () => {
+      observer.disconnect();
+      events.forEach(event => links.removeEventListener(event, place));
+    };
+  }, [glass, current, data.sections, previewMode]);
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll('main section[id]'));
     function sync() {
@@ -53,7 +79,7 @@ export function Navbar({
 
   return (
     <header className="navbar">
-      <div className="container navbar-inner page-grid">
+      <div className="container navbar-inner page-grid glass-pane">
         <a href="#top" className="brand" aria-label={data.hero.name || 'Portfolio'} onClick={() => setMobileOpen(false)}>
           {initials === 'PM' ? (
             <svg width="54" height="32" viewBox="0 0 54 32" fill="currentColor" aria-hidden="true">
@@ -65,7 +91,8 @@ export function Navbar({
           ) : initials || 'P'}
         </a>
 
-        <nav className="nav-links" aria-label="Primary">
+        <nav className="nav-links" aria-label="Primary" ref={nav}>
+          {glass && <span className="nav-lens" aria-hidden="true" />}
           {navLinks.filter(link => link.href !== '#contact' || !previewMode).map((link) => (
             <a key={link.href} href={link.href} className="nav-link" aria-current={current === link.href ? 'location' : undefined}>
               {link.label}
@@ -84,7 +111,7 @@ export function Navbar({
             {data.theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           {data.sections.contact && previewMode && (
-            <a className="nav-contact" href="#contact" aria-current={current === '#contact' ? 'location' : undefined}>
+            <a className="nav-contact glass-control" href="#contact" aria-current={current === '#contact' ? 'location' : undefined}>
               Contact <ArrowUpRight size={16} />
             </a>
           )}
@@ -123,7 +150,7 @@ export function Navbar({
       </div>
 
       {mobileOpen && (
-        <div className="mobile-drawer">
+        <div className="mobile-drawer glass-pane">
           {navLinks.map((link) => (
             <a
               key={link.href}

@@ -1,0 +1,311 @@
+/* Smoked glass in dark mode, opal glass in light mode. The tint and blur
+   come from the editor. Bright edges are independent of the blur support. */
+.liquid-glass {
+  --glass-base: 33 32 30;
+  --glass-depth: rgb(0 0 0 / .24);
+  --glass-border: #ffffff22;
+  --glass-glint: #fff9ef5e;
+  --glass-glow: #fff4dd16;
+  --glass-sheen: #ffffff13;
+  --glass-low: #ffffff04;
+  --glass-focus: #ffffff21;
+  --glass-haze: color-mix(in srgb, var(--accent) 11%, transparent);
+  --glass-backdrop: saturate(150%) blur(var(--glass-blur));
+  --glass-rim: inset 0 1px 0 var(--glass-glint), inset 0 -1px 0 #fff4dc14,
+    inset 1px 0 1px #ffffff14, inset -1px 0 1px #ffffff0d;
+}
+[data-theme='light'] .liquid-glass {
+  --glass-base: 255 254 249;
+  --glass-depth: rgb(80 58 30 / .13);
+  --glass-border: #67442420;
+  --glass-glint: #ffffffed;
+  --glass-glow: #fffefa9c;
+  --glass-sheen: #ffffff7a;
+  --glass-low: #ffffff17;
+  --glass-focus: #ffffffa8;
+  --glass-haze: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.liquid-glass :is(.glass-pane, .glass-control) {
+  --local-tint: var(--glass-tint);
+  background:
+    radial-gradient(ellipse 200px 94px at var(--shine-x, 16%) var(--shine-y, 0%), var(--glass-glow), transparent),
+    linear-gradient(130deg, var(--glass-sheen), transparent 35%, var(--glass-low) 76%, var(--glass-sheen)),
+    rgb(var(--glass-base) / var(--local-tint));
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), inset 0 0 18px #ffffff05, 0 12px 40px -15px var(--glass-depth);
+  border-radius: 26px;
+}
+.liquid-glass .glass-control {
+  --glass-backdrop: saturate(160%) blur(calc(var(--glass-blur) * .6));
+  --local-tint: calc(.12 + var(--glass-tint));
+  border-radius: 100px;
+  box-shadow: var(--glass-rim), inset 0 -5px 10px #ffffff06, 0 5px 14px -4px var(--glass-depth);
+  transition: box-shadow .25s, border-color .25s, transform .25s, color .25s;
+}
+.liquid-glass .glass-control:is(:hover, :focus-visible) {
+  border-color: var(--glass-glint);
+  box-shadow: var(--glass-rim), inset 0 0 16px var(--glass-sheen), 0 9px 22px -4px var(--glass-depth);
+}
+.liquid-glass :is(.glass-control, .btn-primary):active { scale: .97; }
+
+/* A single floating bar. The selection slides independently of the links. */
+.liquid-glass .navbar {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 14px 0 0;
+  pointer-events: none;
+}
+.liquid-glass .navbar > * { pointer-events: auto; }
+.liquid-glass .navbar-inner {
+  --local-tint: calc(.48 + var(--glass-tint) * .48);
+  width: calc(100% - 2 * var(--margin) + 48px);
+  max-width: calc(var(--measure) + 48px);
+  border-radius: 40px;
+  padding: 0 16px 0 24px;
+  height: 68px;
+  box-shadow: var(--glass-rim), 0 9px 34px -10px var(--glass-depth);
+}
+.liquid-glass .navbar-inner::after, .liquid-glass .nav-link::after { display: none; }
+.liquid-glass .nav-links { position: relative; gap: 3px; }
+.liquid-glass .nav-link {
+  padding: 10px clamp(12px, 1.45vw, 23px);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--text) 76%, var(--text-muted));
+  border-radius: 40px;
+}
+.liquid-glass .nav-link:is(:hover, [aria-current], :focus-visible) { color: var(--text); }
+.liquid-glass .nav-lens {
+  position: absolute;
+  inset: 0 auto 0 0;
+  pointer-events: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  background: linear-gradient(167deg, var(--glass-focus), var(--glass-low) 72%, var(--glass-sheen)), var(--glass-low);
+  box-shadow: var(--glass-rim), inset 0 -3px 7px #ffffff0d, 0 4px 14px -3px var(--glass-depth);
+  transition: transform .44s cubic-bezier(.2,.94,.23,1.11), width .37s cubic-bezier(.2,.85,.23,1.15), opacity .2s;
+}
+.liquid-glass .nav-actions { gap: 12px; }
+.liquid-glass .nav-contact { padding: 9px 18px; gap: 11px; }
+.liquid-glass .nav-contact[aria-current] { color: var(--ink); }
+.liquid-glass .mobile-drawer {
+  --local-tint: calc(.77 + var(--glass-tint) * .22);
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: calc(var(--margin) - 10px);
+  max-height: calc(100dvh - 94px);
+  overflow: auto;
+  gap: 0;
+  padding: 10px 22px;
+}
+.liquid-glass .mobile-nav-link { padding-block: 14px; }
+.liquid-glass .mobile-nav-link + .mobile-nav-link { border-top: 1px solid var(--border); }
+
+/* The accent stays behind the label. A narrow highlight follows the hand. */
+.liquid-glass .btn.btn-primary, .liquid-glass .skill-core {
+  color: var(--on-accent);
+  border-radius: 60px;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, white);
+  background:
+    radial-gradient(ellipse 85px 38px at var(--shine-x, 30%) 0%, #ffffff60, transparent),
+    linear-gradient(168deg, #ffffff36, transparent 44%, #0000000c 78%, #ffffec38),
+    var(--accent);
+  box-shadow: inset 0 1px 1px #fff9dfcf, inset 0 -2px 5px #80300038,
+    inset 0 -4px 12px #fffae532, 0 6px 24px -9px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.liquid-glass .btn.btn-primary:hover {
+  box-shadow: inset 0 1px 2px #fff, inset 0 -3px 9px #fff6,
+    0 9px 30px -8px color-mix(in srgb, var(--accent) 72%, transparent);
+}
+.liquid-glass .hero-editorial .hero-actions { gap: 14px; }
+.liquid-glass .hero-editorial .hero-actions a { padding: 14px 24px; border-radius: 55px; }
+.liquid-glass .hero-editorial .hero-actions .hero-cta-secondary {
+  padding-inline: 22px;
+  border: 1px solid var(--glass-border);
+  background:
+    radial-gradient(120px 70px at var(--shine-x, 30%) var(--shine-y, 0%), var(--glass-sheen), transparent),
+    linear-gradient(148deg, var(--glass-sheen), var(--glass-low)), rgb(var(--glass-base) / var(--glass-tint));
+}
+.liquid-glass .hero-editorial .hero-actions .hero-cta-secondary:hover { border-color: var(--glass-glint); }
+.liquid-glass .hero-editorial .hero-meta { border-bottom: 0; }
+.liquid-glass .hero-editorial .hero-meta :is(button, a, .hero-location) { color: var(--text); }
+.liquid-glass .hero-editorial .hero-meta :is(button, a):hover { color: var(--ink); }
+.liquid-glass .hero-editorial .hero-bg-image { opacity: .59; }
+[data-theme='light'] .liquid-glass .hero-editorial .hero-bg-image { opacity: .37; }
+.liquid-glass .hero-editorial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 43% 62% at 75% 50%, var(--glass-haze), transparent);
+}
+.liquid-glass .portrait-sun {
+  background:
+    radial-gradient(ellipse 73% 53% at 30% 12%, #fffbc17d, transparent 72%),
+    radial-gradient(circle at 55% 42%, var(--accent) 32%, color-mix(in srgb, var(--accent) 80%, #823200) 60%,
+      var(--accent) 70%, #fff3c2 95%);
+  border: 1px solid #fff3d69c;
+  box-shadow: inset 1px 2px 4px #fffde2cb, inset -6px -5px 15px #fff3cd73, inset 0 0 44px #ad420059,
+    0 0 82px 6px var(--glass-haze);
+}
+.liquid-glass .portrait-sun::after { opacity: .58; }
+.liquid-glass .portrait-sun::before {
+  content: '';
+  position: absolute;
+  inset: 2% 4% 44%;
+  border-radius: 100%;
+  transform: rotate(-19deg);
+  background: linear-gradient(170deg, #fff9db73, #ffefe70a 48%, #fff2cc1a);
+}
+.glass-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translate(calc(1.25 * var(--hero-px, 0px)), var(--hero-py, 0px));
+  transition: transform .55s ease-out;
+}
+.orbit-rim { position: absolute; width: 100%; height: 100%; filter: drop-shadow(0 2px 3px #1a0c0144); }
+.orbit-lens {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 15.2%;
+  aspect-ratio: 1;
+  left: 78%;
+  top: 36%;
+  border-radius: 50%;
+  border: 1px solid #ffffffe0;
+  color: #fffbee;
+  background:
+    radial-gradient(ellipse 42% 28% at 26% 10%, #fff9, transparent 83%),
+    radial-gradient(circle at 55% 58%, transparent 44%, #51341335 68%, #fffbeb7d 72%),
+    linear-gradient(126deg, #fff8dc54, #fff1 36%, #17090024 60%, #fffff344);
+  -webkit-backdrop-filter: blur(1.8px) saturate(144%);
+  backdrop-filter: var(--refraction, blur(1.8px)) saturate(144%);
+  box-shadow: inset 1px 2px 3px #ffffffe8, inset -2px -3px 7px #fff6df8c,
+    inset -5px -6px 14px #351a0d38, 0 8px 22px #2511094d;
+}
+.orbit-lens::before {
+  content: '';
+  position: absolute;
+  inset: 7% 9% 8%;
+  border-radius: 100%;
+  border-bottom: 2px solid #fff9df9e;
+  border-top: 3px solid #ffffffa8;
+  transform: rotate(-32deg);
+}
+.orbit-lens svg { width: 49%; transform: rotate(-14deg); filter: drop-shadow(0 1px 6px #752f065c); }
+.orbit-lens.small { width: 6%; top: 66%; left: 12%; }
+.orbit-lens.small::before { border-width: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bg-3d-enabled .orbit-lens { animation: drift-glass 6s ease-in-out alternate infinite; }
+  .hero-bg-3d-enabled .orbit-lens.small { animation-delay: -4.5s; }
+  @keyframes drift-glass { to { translate: -10% 10%; } }
+}
+
+/* Frost only focal controls and reading surfaces. Keep the gallery itself
+   free of backdrop filters so that the moving covers stay crisp. */
+.liquid-glass .profile-face { border-radius: 25px; border-color: var(--glass-border); }
+.liquid-glass :is(.profile-caption, .profile-switch) {
+  --glass-base: 15 13 21;
+  --local-tint: calc(.4 + var(--glass-tint) * .42);
+  --glass-glow: #ffffff0d;
+  --glass-sheen: #ffffff1a;
+  --glass-low: #ffffff03;
+  --glass-glint: #ffffff4d;
+  --glass-border: #ffffff24;
+}
+.liquid-glass .profile-caption { inset: auto 5% 7%; padding: 13px 18px; border-radius: 19px; }
+.liquid-glass .filter-pills { padding: 5px; gap: 4px; justify-content: center; }
+.liquid-glass .filter-pill { border: 0; border-radius: 99px; padding: 8px 14px; }
+.liquid-glass .filter-pill.active {
+  box-shadow: var(--glass-rim), 0 2px 8px var(--glass-depth);
+  background: var(--glass-focus);
+}
+.liquid-glass .skill-space { background: radial-gradient(closest-side, var(--glass-haze), transparent); }
+.liquid-glass .satellite { --glass-backdrop: none; background-color: var(--surface); }
+.liquid-glass .satellite:hover { background-color: var(--surface-2); }
+.liquid-glass .ribbon-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 1px 1px 1px #ffffff73, inset -1px -1px 1px #fff4;
+  background: linear-gradient(124deg, #fff2, transparent 24%, transparent 80%, #fff1);
+}
+.liquid-glass .showcase .project-dialog { --local-tint: calc(.68 + var(--glass-tint) * .33); border-radius: 26px; }
+.liquid-glass .project-dialog::backdrop { background: #10101080; backdrop-filter: blur(10px); }
+.liquid-glass .career-panel { padding-inline: clamp(18px, 2.2vw, 32px); border-radius: 22px; }
+.liquid-glass .expanded .career-panel { border-color: var(--line); }
+.liquid-glass .contact-grid { position: relative; isolation: isolate; }
+.liquid-glass .contact-grid::before {
+  content: '';
+  position: absolute;
+  inset: -14% -4%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 35% 60% at 67% 42%, var(--glass-haze), transparent);
+}
+.liquid-glass .contact-form { padding: clamp(22px, 3vw, 44px); }
+.liquid-glass .form-label :is(input, textarea) {
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+  box-shadow: inset 0 2px 5px #0000000d, 0 1px 0 var(--glass-low);
+}
+.liquid-glass .form-label :is(input, textarea):focus { border-color: var(--ink); }
+.liquid-glass .form-label ::placeholder { color: var(--text-muted); opacity: .86; }
+
+@media (max-width: 1140px) {
+  .liquid-glass .nav-link { font-size: .84rem; padding-inline: 11px; }
+  .liquid-glass .nav-actions { gap: 5px; }
+  .liquid-glass .hero-editorial .hero-actions a { font-size: .88rem; padding-inline: 18px; gap: 11px; }
+  .liquid-glass .filter-pill { padding-inline: 11px; }
+}
+@media (max-width: 1000px) {
+  .liquid-glass .hero-editorial .hero-actions { gap: 10px; }
+  .liquid-glass .hero-editorial .hero-actions a,
+  .liquid-glass .hero-editorial .hero-actions .hero-cta-secondary {
+    font-size: .85rem;
+    gap: 8px;
+    padding: 13px 16px;
+  }
+}
+@media (max-width: 800px) {
+  .liquid-glass .navbar { padding-top: 9px; }
+  .liquid-glass .navbar-inner { height: 57px; width: calc(100% - var(--margin) * 2 + 20px); padding-inline: 16px 8px; }
+  .liquid-glass .hero-editorial .hero-actions a,
+  .liquid-glass .hero-editorial .hero-actions .hero-cta-secondary { padding-inline: 13px; gap: 6px; }
+  .liquid-glass .profile-caption { padding: 12px; gap: 12px; }
+  .liquid-glass .profile-caption img { width: 42px; height: 42px; }
+  .liquid-glass .profile-caption strong { font-size: 1.17rem; }
+  .liquid-glass .filter-pill { padding-inline: 9px; }
+}
+@media (max-width: 370px) {
+  .liquid-glass .hero-editorial .hero-actions a,
+  .liquid-glass .hero-editorial .hero-actions .hero-cta-secondary { font-size: .79rem; padding-inline: 10px; }
+  .liquid-glass .hero-actions svg { width: 15px; }
+  .liquid-glass .hero-editorial .hero-actions { gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-orbit { transform: none; }
+  .liquid-glass :is(.glass-control, .btn-primary):active { scale: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass .glass-pane { --local-tint: .95; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .liquid-glass :is(.glass-pane, .glass-control, .orbit-lens),
+  .liquid-glass .hero-editorial .hero-actions .hero-cta-secondary {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .liquid-glass :is(.profile-caption, .profile-switch) { background: #15131a; color: white; }
+}

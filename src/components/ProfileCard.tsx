@@ -77,14 +77,14 @@ export function ProfileCard({ data }: { data: PortfolioData }) {
   return (
     <div className="about-profile scroll-in" onPointerMove={tilt} onPointerLeave={e => e.currentTarget.removeAttribute('style')}>
       <div className="profile-tilt">
-        <button className="profile-switch" type="button" onClick={() => setCode(!code)}>
+        <button className="profile-switch glass-control" type="button" onClick={() => setCode(!code)}>
           {code ? <IdCard size={16} /> : <Code2 size={16} />}
           {code ? 'View card' : 'View as code'}
         </button>
         <div className={`profile-flip ${code ? 'flipped' : ''}`}>
           <div className="profile-face" aria-hidden={code}>
             <Landscape />
-            <div className="profile-caption">
+            <div className="profile-caption glass-pane">
               {hero.avatarUrl && hero.avatarUrl !== './default-pfp.svg' &&
                 <img key={hero.avatarUrl} src={hero.avatarUrl} alt="" onError={e => { e.currentTarget.hidden = true; }} />}
               <div>

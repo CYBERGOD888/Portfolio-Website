@@ -105,6 +105,7 @@
     {
       "id": "proj-1797871920990",
       "title": "Interactive portfolio",
+      "caption": "A paper portrait that burns away on scroll and a curved gallery you can drag.",
       "description": "The curved gallery runs on CSS transforms. A canvas draws the burning paper, and a local editor lets me change the site without touching the code.",
       "tags": [
         "React",

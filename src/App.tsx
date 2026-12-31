@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
 import { publicPortfolio } from './data/publicPortfolio';
 import type { PortfolioData } from './types/portfolio';
@@ -15,6 +15,8 @@ import type { CustomizerTab } from './components/CustomizerDrawer';
 import { CursorEffect } from './components/CursorEffect';
 import { ScrollProgress } from './components/ScrollProgress';
 import './layout.css';
+import { useGlassHighlights } from './hooks/useGlassHighlights';
+import './glass.css';
 
 function accentForeground(hex: string) {
   const [r, g, b] = [1, 3, 5].map(i => {
@@ -39,6 +41,12 @@ interface PortfolioProps {
 
 export function Portfolio({ data, onToggleTheme, onTogglePreview, edit }: PortfolioProps) {
   const previewMode = !edit;
+  const glass = data.liquidGlass !== false;
+  const shell = useGlassHighlights(glass);
+  const glassStyle = {
+    '--glass-blur': `${data.hero.glassBlur ?? 24}px`,
+    '--glass-tint': data.hero.glassTintOpacity ?? .48,
+  } as CSSProperties;
   useEffect(() => {
     document.title = [data.hero.name, data.hero.role].filter(Boolean).join(' — ') || 'Portfolio';
   }, [data.hero.name, data.hero.role]);
@@ -55,7 +63,7 @@ export function Portfolio({ data, onToggleTheme, onTogglePreview, edit }: Portfo
   }, []);
 
   return (
-    <div className="app-shell">
+    <div ref={shell} className={glass ? 'app-shell liquid-glass' : 'app-shell'} style={glassStyle}>
       <ScrollProgress />
       <CursorEffect style={data.cursorStyle ?? 'ring'} />
       <Navbar

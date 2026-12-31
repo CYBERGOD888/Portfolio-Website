@@ -84,7 +84,7 @@ export function ContactSection({ data }: ContactSectionProps) {
           </div>
 
           {data.email && <div data-scroll>
-            <form className="contact-form scroll-in" onSubmit={handleSubmit}>
+            <form className="contact-form scroll-in glass-pane" onSubmit={handleSubmit}>
               <div className="form-row">
                 <label className="form-label">
                   <span>Your Name</span>
