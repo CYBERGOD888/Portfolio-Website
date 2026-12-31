@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef, type CSSProperties, type MouseEvent } from 'react';
-import { ArrowRight, Mail, MapPin, Github, Linkedin, Twitter, Globe, Sparkles, Copy, Check } from 'lucide-react';
+import { ArrowRight, ArrowDownRight, ArrowUpRight, Mail, MapPin, Github, Linkedin, Twitter, Globe, Pencil, Copy, Check } from 'lucide-react';
 import type { PortfolioData } from '../types/portfolio';
 import { Sculpture } from './Sculpture';
+import { PaperPortrait } from './PaperPortrait';
 
 interface HeroProps {
   data: PortfolioData;
@@ -12,6 +13,7 @@ interface HeroProps {
 export function Hero({ data, previewMode, onEditHero }: HeroProps) {
   const { hero, socials } = data;
   const kinetic = hero.layout === 'kinetic';
+  const editorial = hero.layout === 'editorial';
   const [imgFailed, setImgFailed] = useState(false);
   const [bgFailed, setBgFailed] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -101,7 +103,7 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
     .map((part) => part[0]?.toUpperCase() ?? '')
     .join('');
 
-  const displayFirstName = hero.name.trim().split(/\s+/)[0] || hero.name || 'Alex';
+  const [displayFirstName, ...lastName] = hero.name.trim().split(/\s+/);
 
   const showPfp = Boolean(hero.avatarUrl.trim()) && !imgFailed;
   const hasBg = Boolean(hero.backgroundImageUrl.trim()) && !bgFailed;
@@ -139,6 +141,45 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
       <div className="profile-avatar-fallback">{initials || 'AR'}</div>
     );
 
+  const links = (
+    <div className="hero-meta hero-anim hero-anim-7">
+      {hero.location && (
+        <span className="hero-location">
+          <MapPin size={15} />
+          <span>{hero.location}</span>
+        </span>
+      )}
+      {data.email && (
+        <button
+          type="button"
+          className="hero-copy-email"
+          onClick={handleCopyHeroEmail}
+          title="Copy email address"
+          aria-label={copiedEmail ? 'Email copied' : 'Copy email address'}
+        >
+          {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
+          <span className={kinetic ? 'sr-only' : ''}>{copiedEmail ? 'Email copied!' : data.email}</span>
+        </button>
+      )}
+      <div className="hero-socials">
+        {socialItems.map(({ key, url, icon: Icon, label }) => (
+          <a
+            key={key}
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="social-pill"
+            aria-label={label}
+            title={label}
+          >
+            <Icon size={16} />
+            {editorial && <span>{label}</span>}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <section
       ref={heroRef}
@@ -162,21 +203,24 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
         </div>
       )}
       {hasBg && <div className="hero-bg-scrim" aria-hidden="true" />}
-      <div className="hero-grid-pattern" aria-hidden="true" />
-      <div className="hero-interactive-light" aria-hidden="true" />
-      <div className="hero-glow" aria-hidden="true" />
+      {!editorial && <>
+        <div className="hero-grid-pattern" aria-hidden="true" />
+        <div className="hero-interactive-light" aria-hidden="true" />
+        <div className="hero-glow" aria-hidden="true" />
+      </>}
 
       <div className="container">
-        <div className={`hero-container ${useGlass ? 'hero-glass-surface' : ''}`}>
-          {hero.layout === 'editorial' && (
+        <div className={`hero-container page-grid ${useGlass ? 'hero-glass-surface' : ''}`}>
+          {editorial && (
             <div
-              className={`hero-editorial-visual hero-anim hero-anim-2 ${
+              className={`hero-editorial-visual ${
                 portraitActive ? 'is-interactive-active' : ''
               }`}
               onClick={() => setPortraitActive((prev) => !prev)}
               role="button"
               tabIndex={0}
               aria-label="Toggle quick stack highlights"
+              aria-pressed={portraitActive}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
@@ -184,14 +228,21 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
                 }
               }}
             >
+              <div className="portrait-sun" aria-hidden="true" />
               <div
                 className={`hero-editorial-portrait-frame ${
                   hero.pfpEdgeBlend !== false ? 'has-edge-blend' : ''
                 }`}
               >
-                {renderAvatar('hero-editorial-portrait')}
+                {showPfp ? (
+                  <PaperPortrait src={hero.avatarUrl} name={hero.name} burn={hero.paperBurn !== false}
+                    onError={() => setImgFailed(true)} />
+                ) : renderAvatar('hero-editorial-portrait')}
               </div>
-
+              <svg className="portrait-pencil" viewBox="0 0 600 630" fill="none" aria-hidden="true">
+                <path d="M82 346C-62 459 53 481 269 406 462 338 638 216 574 191 565 188 548 187 518 191M53 375C-59 491 239 428 436 323" />
+                <path d="M483 294q31-19 22-53 10 31 42 24-34 13-23 51-12-35-41-22Z" fill="currentColor" />
+              </svg>
               {portraitActive && data.skills.length > 0 && (
                 <div className="hero-portrait-hud" onClick={(e) => e.stopPropagation()}>
                   {data.skills.slice(0, 4).map((skill) => (
@@ -224,7 +275,7 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
                     onClick={onEditHero}
                     title="Edit Hero Section"
                   >
-                    <Sparkles size={13} />
+                    <Pencil size={13} />
                     <span>Edit Hero</span>
                   </button>
                 )}
@@ -235,11 +286,14 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
               <h1 className="kinetic-title hero-anim hero-anim-2">
                 {hero.greeting} <span>{displayFirstName}.</span>
               </h1>
-            ) : hero.layout === 'editorial' ? (
-              <h1 className="hero-editorial-title hero-anim hero-anim-3">
-                <span>{hero.greeting} </span>
-                <em className="hero-editorial-name">{displayFirstName}.</em>
-              </h1>
+            ) : editorial ? (
+              <>
+                {hero.greeting && <p className="hero-greeting hero-anim hero-anim-2">{hero.greeting}</p>}
+                <h1 className="hero-editorial-title hero-anim hero-anim-3">
+                  {displayFirstName}
+                  {lastName.length > 0 && <> <em>{lastName.join(' ')}</em></>}
+                </h1>
+              </>
             ) : (
               <>
                 <p className="hero-greeting hero-anim hero-anim-2">{hero.greeting}</p>
@@ -261,7 +315,7 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
                   onMouseLeave={handleMagneticLeave}
                 >
                   <span>{hero.primaryCtaLabel}</span>
-                  <ArrowRight size={17} className="hero-cta-arrow" />
+                  {editorial ? <ArrowDownRight size={19} /> : <ArrowRight size={17} className="hero-cta-arrow" />}
                 </a>
               )}
               {hero.secondaryCtaLabel && (
@@ -273,48 +327,17 @@ export function Hero({ data, previewMode, onEditHero }: HeroProps) {
                   onMouseMove={handleMagneticMove}
                   onMouseLeave={handleMagneticLeave}
                 >
-                  {(kinetic || hero.layout === 'editorial') && <Mail size={17} />}
+                  {kinetic && <Mail size={17} />}
                   <span>{hero.secondaryCtaLabel}</span>
+                  {editorial && <ArrowUpRight size={17} />}
                 </a>
               )}
             </div>
 
-            <div className="hero-meta hero-anim hero-anim-7">
-              {hero.location && (
-                <span className="hero-location">
-                  <MapPin size={15} />
-                  <span>{hero.location}</span>
-                </span>
-              )}
-              {data.email && (
-                <button
-                  type="button"
-                  className="hero-copy-email"
-                  onClick={handleCopyHeroEmail}
-                  title="Copy email address"
-                >
-                  {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
-                  <span className={kinetic ? 'sr-only' : ''}>{copiedEmail ? 'Email copied!' : data.email}</span>
-                </button>
-              )}
-              <div className="hero-socials">
-                {socialItems.map(({ key, url, icon: Icon, label }) => (
-                  <a
-                    key={key}
-                    href={url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="social-pill"
-                    aria-label={label}
-                    title={label}
-                  >
-                    <Icon size={16} />
-                  </a>
-                ))}
-              </div>
-            </div>
+            {!editorial && links}
           </div>
 
+          {editorial && links}
           {kinetic && <Sculpture accent={data.accentColor} motion={useBg3d} />}
           {hero.layout === 'split' && (
             <div className="hero-visual hero-anim hero-anim-4">

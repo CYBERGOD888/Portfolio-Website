@@ -455,7 +455,7 @@ export function CustomizerDrawer({
                 )}
 
                 <div className="editor-group">
-                  <h3 className="editor-heading">Hero Background &amp; iOS 18 Glass</h3>
+                  <h3 className="editor-heading">Background &amp; motion</h3>
                   <label className="field">
                     <span>Background Image URL</span>
                     <input
@@ -526,6 +526,14 @@ export function CustomizerDrawer({
                     <span>Enable 3D motion</span>
                   </label>
 
+                  {data.hero.layout === 'editorial' && (
+                    <label className="checkbox-field">
+                      <input type="checkbox" checked={data.hero.paperBurn !== false}
+                        onChange={e => updateHero('paperBurn', e.target.checked)} />
+                      <span>Paper burn on portrait</span>
+                    </label>
+                  )}
+
                   <label className="checkbox-field">
                     <input
                       type="checkbox"
@@ -534,7 +542,7 @@ export function CustomizerDrawer({
                         updateHero('glassmorphism', e.target.checked)
                       }
                     />
-                    <span>Enable iOS 18 Glassmorphism Effect</span>
+                    <span>Frosted glass panel</span>
                   </label>
 
                   <label className="field range-field">

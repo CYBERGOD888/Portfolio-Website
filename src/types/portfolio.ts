@@ -66,6 +66,7 @@ export interface HeroConfig {
   backgroundImageUrl: string;
   backgroundBlur: number;
   background3dMotion: boolean;
+  paperBurn?: boolean;
   glassmorphism: boolean;
   glassBlur: number;
   glassTintOpacity: number;

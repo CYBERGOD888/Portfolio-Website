@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, Sun, Moon, SlidersHorizontal, Eye } from 'lucide-react';
+import { Menu, X, Sun, Moon, SlidersHorizontal, Eye, ArrowUpRight } from 'lucide-react';
 import type { PortfolioData } from '../types/portfolio';
 
 interface NavbarProps {
@@ -18,9 +18,7 @@ export function Navbar({
   onTogglePreview,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [imgError, setImgError] = useState(false);
   const [current, setCurrent] = useState('#top');
-  useEffect(() => setImgError(false), [data.hero.avatarUrl]);
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll('main section[id]'));
     function sync() {
@@ -53,33 +51,22 @@ export function Navbar({
     .map((p) => p[0]?.toUpperCase() ?? '')
     .join('');
 
-  const showAvatar = Boolean(data.hero.avatarUrl) && !imgError;
-
   return (
     <header className="navbar">
-      <div className="container navbar-inner">
-        <a href="#top" className="brand">
-          <span className={`brand-badge ${showAvatar ? 'has-avatar' : ''}`}>
-            {data.hero.avatarUrl === './default-pfp.svg' ? (
-              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <path d="M1 28 15 4h6L7 28zm12 0 10-17 12 21h-7l-5-9-3 5z" fill="currentColor" />
-              </svg>
-            ) : showAvatar ? (
-              <img
-                src={data.hero.avatarUrl}
-                alt={data.hero.name}
-                className="brand-avatar"
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              initials || 'P'
-            )}
-          </span>
-          <span className="brand-name">{data.hero.name || 'Portfolio'}</span>
+      <div className="container navbar-inner page-grid">
+        <a href="#top" className="brand" aria-label={data.hero.name || 'Portfolio'} onClick={() => setMobileOpen(false)}>
+          {initials === 'PM' ? (
+            <svg width="54" height="32" viewBox="0 0 54 32" fill="currentColor" aria-hidden="true">
+              <g transform="translate(6 2) skewX(-12)">
+                <path fillRule="evenodd" d="M0 28V0h12.5C19 0 23 3.6 23 10s-4.5 10.3-11 10.3H7.5V28zm7.5-14h4.3c5 0 5-7.7 0-7.7H7.5z" />
+                <path d="M24 28V0h6.7l6.1 10.7L42.8 0h6.7v28h-7V11.7L36.8 22h-.3L31 11.7V28Z" />
+              </g>
+            </svg>
+          ) : initials || 'P'}
         </a>
 
         <nav className="nav-links" aria-label="Primary">
-          {navLinks.map((link) => (
+          {navLinks.filter(link => link.href !== '#contact' || !previewMode).map((link) => (
             <a key={link.href} href={link.href} className="nav-link" aria-current={current === link.href ? 'location' : undefined}>
               {link.label}
             </a>
@@ -96,6 +83,11 @@ export function Navbar({
           >
             {data.theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          {data.sections.contact && previewMode && (
+            <a className="nav-contact" href="#contact" aria-current={current === '#contact' ? 'location' : undefined}>
+              Contact <ArrowUpRight size={16} />
+            </a>
+          )}
 
           {import.meta.env.DEV && onTogglePreview && <button
             type="button"

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
-import type { ProjectItem } from '../types/portfolio';
+import type { HeroConfig, ProjectItem } from '../types/portfolio';
 import { ProjectPoster } from './ProjectArt';
 
 export const wrap = (value: number, length: number) => ((value % length) + length) % length;
@@ -26,6 +26,7 @@ function projection(distance: number, width: number) {
 
 interface RibbonProps {
   items: ProjectItem[];
+  hero: HeroConfig;
   target: number;
   reduced: boolean;
   paused: boolean;
@@ -33,7 +34,7 @@ interface RibbonProps {
   open: (index: number) => void;
 }
 
-export function ProjectRibbon({ items, target, reduced, paused, select, open }: RibbonProps) {
+export function ProjectRibbon({ items, hero, target, reduced, paused, select, open }: RibbonProps) {
   const strip = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [middle, setMiddle] = useState(target);
@@ -184,7 +185,7 @@ export function ProjectRibbon({ items, target, reduced, paused, select, open }: 
               className="ribbon-panel" data-slot={slot}
               onClick={e => { if (!moved.current || !e.detail) open(slot); }}>
               <span className="ribbon-art">
-                <ProjectPoster project={project} variant={wrap(Math.floor(slot / items.length), 3)} />
+                <ProjectPoster project={project} hero={hero} variant={wrap(Math.floor(slot / items.length), 6)} />
                 {cover && <img key={cover} src={cover} alt="" draggable={false}
                   onError={e => { e.currentTarget.hidden = true; }} />}
               </span>

@@ -39,14 +39,13 @@ export function ContactSection({ data }: ContactSectionProps) {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <div className="contact-grid">
+        <div className="contact-grid page-grid">
           <div className="contact-info" data-scroll>
             <div className="scroll-in">
               <span className="section-eyebrow">Contact</span>
-              <h2 className="section-title">Let&apos;s work together</h2>
+              <h2 className="section-title">Get in touch</h2>
               <p className="contact-copy">
-                Have a project in mind, a role to discuss, or just want to say hello?
-                {data.email ? ' Write a message here and send it in your email app.' : ' Connect with me below.'}
+                {data.email ? 'Tell me what you’re building and where you could use a hand.' : 'Find me here.'}
               </p>
 
               {data.email && (

@@ -33,9 +33,9 @@ export function SkillsSection({ skills, title, motion = true, edit }: SkillsSect
   return (
     <section id="skills" className={`section tech-section ${motion ? '' : 'motion-off'}`}>
       <div className="container">
-        <div className="section-header-row" data-scroll>
+        <div className="section-header-row page-grid" data-scroll>
           <div className="scroll-in">
-            <span className="section-eyebrow">Tech Stack</span>
+            <span className="section-eyebrow">What I use</span>
             <h2 className="section-title">{title?.trim() || 'Skills & Tools'}</h2>
           </div>
           <div className="filter-pills scroll-in" role="group" aria-label="Filter skills by category">
@@ -49,7 +49,7 @@ export function SkillsSection({ skills, title, motion = true, edit }: SkillsSect
             {import.meta.env.DEV && edit && <button className="icon-btn" aria-label="Edit skills" title="Edit skills" onClick={edit}><Pencil size={15} /></button>}
           </div>
         </div>
-        {selected ? <div className="skill-console">
+        {selected ? <div className="skill-console page-grid">
           <div className="skill-space" data-scroll>
             <div className="skill-system" role="group" aria-label="Skill orbit">
               {rings.map((ring, r) => (

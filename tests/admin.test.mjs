@@ -58,8 +58,13 @@ test('only a local authenticated admin can save a public snapshot', async t => {
   assert.equal((await send('session', {}, session)).status, 200);
   assert.equal((await send('save', defaultPortfolio, session, 'https://other.example')).status, 403);
   assert.equal((await send('save', { ...defaultPortfolio, skills: [null] }, session)).status, 400);
+  const withBurn = paperBurn => ({
+    ...defaultPortfolio, hero: { ...defaultPortfolio.hero, layout: 'editorial', paperBurn },
+  });
+  assert.equal((await send('save', withBurn('off'), session)).status, 400);
   await assert.rejects(readFile(file), { code: 'ENOENT' });
-  const data = { ...defaultPortfolio, experienceMotion: false, skillsTitle: 'Updated' };
+  assert.equal((await send('save', withBurn(true), session)).status, 200);
+  const data = { ...withBurn(false), experienceMotion: false, skillsTitle: 'Updated' };
   assert.equal((await send('save', data, session)).status, 200);
   assert.equal((await send('logout', {}, session)).status, 200);
   assert.equal((await send('save', defaultPortfolio, session)).status, 401);

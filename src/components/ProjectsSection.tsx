@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ExternalLink, Github, Pencil, X, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { ProjectArt } from './ProjectArt';
 import { ProjectRibbon, wrap } from './ProjectRibbon';
-import type { ProjectItem } from '../types/portfolio';
+import type { HeroConfig, ProjectItem } from '../types/portfolio';
 import './projects.css';
 
 interface ProjectsSectionProps {
   projects: ProjectItem[];
+  hero: HeroConfig;
   previewMode: boolean;
   onManageProjects: () => void;
 }
@@ -20,6 +21,7 @@ function normalizeUrl(url: string): string {
 
 export function ProjectsSection({
   projects,
+  hero,
   previewMode,
   onManageProjects,
 }: ProjectsSectionProps) {
@@ -72,15 +74,16 @@ export function ProjectsSection({
         }
       }}>
       <div className="showcase-tools">
-        <button type="button" aria-pressed={featured} onClick={() => {
+        {(projects.length > 1 || featured) && <button type="button" aria-pressed={featured} onClick={() => {
           setTarget(0);
           setFeatured(!featured);
-        }}><Star size={14} />Featured</button>
+        }}><Star size={14} />Featured</button>}
         {import.meta.env.DEV && !previewMode && <button type="button" onClick={onManageProjects}><Pencil size={13} />Edit Projects</button>}
       </div>
       {selected ? <>
-        <div className="showcase-intro" data-scroll>
-          <p className="section-eyebrow showcase-kicker scroll-in">Selected Projects <span>{String(index+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span></p>
+        <div className="showcase-intro container page-grid" data-scroll>
+          <p className="section-eyebrow showcase-kicker scroll-in">Selected work {count > 1 &&
+            <span>{String(index+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span>}</p>
           <div className="showcase-stack scroll-in" aria-live={reduced ? 'polite' : 'off'}>
             {items.map(item => (
               <div key={item.id} className="showcase-copy" aria-hidden={selected !== item}>
@@ -95,11 +98,11 @@ export function ProjectsSection({
         </div>
         <div onPointerMove={e => { if (!hover && e.pointerType === 'mouse') setHover(true); }}
           onPointerLeave={() => setHover(false)}>
-          <ProjectRibbon key={String(featured)} items={items} target={target} reduced={reduced}
+          <ProjectRibbon key={String(featured)} items={items} hero={hero} target={target} reduced={reduced}
             paused={hover || keyboardFocus || viewing} select={setTarget} open={open} />
         </div>
         <div className="showcase-controls" data-scroll>
-          <button type="button" className="gallery-arrow" aria-label="Previous project" onClick={() => navigate(-1)}>
+          <button type="button" className="gallery-arrow" aria-label={count > 1 ? 'Previous project' : 'Previous cover'} onClick={() => navigate(-1)}>
             <ChevronLeft size={19} />
           </button>
           <div className="project-picks scroll-in">
@@ -108,13 +111,13 @@ export function ProjectsSection({
               return (
                 <button key={item.id} type="button" aria-current={offset === 0 ? 'true' : undefined}
                   onClick={() => offset ? navigate(offset) : open(target)}>
-                  <strong>{item.title}</strong>
-                  <span>{item.tags.slice(0, 3).join(' · ')}</span>
+                  {(count > 1 || !item.tags.length) && <strong>{item.title}</strong>}
+                  {!!item.tags.length && <span>{item.tags.slice(0, 3).join(' · ')}</span>}
                 </button>
               );
             })}
           </div>
-          <button type="button" className="gallery-arrow" aria-label="Next project" onClick={() => navigate(1)}>
+          <button type="button" className="gallery-arrow" aria-label={count > 1 ? 'Next project' : 'Next cover'} onClick={() => navigate(1)}>
             <ChevronRight size={19} />
           </button>
         </div>
@@ -126,7 +129,7 @@ export function ProjectsSection({
         onClose={() => setViewing(false)}
         onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
         {selected && <article>
-          <ProjectArt key={selected.id} project={selected} />
+          <ProjectArt key={selected.id} project={selected} hero={hero} />
           <button className="icon-btn close-gallery" aria-label="Close gallery" onClick={() => dialog.current?.close()}>
             <X size={18} />
           </button>

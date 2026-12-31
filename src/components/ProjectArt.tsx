@@ -1,6 +1,6 @@
 import { Activity, Cloud, Code2, Layers3, Star } from 'lucide-react';
 import { memo, useId } from 'react';
-import type { ProjectItem } from '../types/portfolio';
+import type { HeroConfig, ProjectItem } from '../types/portfolio';
 
 function projectKind(project: ProjectItem) {
   const type = project.title.toLowerCase();
@@ -8,12 +8,54 @@ function projectKind(project: ProjectItem) {
   const design = /prism|design/.test(type);
   const notes = /note|sync/.test(type);
   const Icon = chart ? Activity : design ? Layers3 : notes ? Cloud : Code2;
-  return { chart, design, notes, Icon };
+  return { chart, design, notes, Icon, portfolio: type.includes('portfolio') };
 }
 
-export const ProjectPoster = memo(function ProjectPoster({ project, variant }: { project: ProjectItem; variant: number }) {
-  const { chart, design, notes, Icon } = projectKind(project);
+// Six views of the same site. Reuse the editor's images and palette instead
+// of duplicating the artwork in the saved project or fetching more images.
+function PortfolioPrint({ hero, view }: { hero: HeroConfig; view: number }) {
+  const initials = hero.name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('');
+  return (
+    <span className={`portfolio-print print-${view}`} aria-hidden="true">
+      {(view === 1 || view === 3 || view === 5) && hero.backgroundImageUrl &&
+        <img className="print-landscape" alt="" src={hero.backgroundImageUrl} draggable={false}
+          onError={e => { e.currentTarget.hidden = true; }} />}
+      {(view === 0 || view === 4) && hero.avatarUrl &&
+        <img className="print-photo" alt="" src={hero.avatarUrl} draggable={false}
+          onError={e => { e.currentTarget.hidden = true; }} />}
+      {view === 3 && <b>{initials}</b>}
+      <svg viewBox="0 0 200 300" stroke="currentColor" fill="none" preserveAspectRatio="xMidYMid slice">
+        {view === 2 ? (
+          <g transform="rotate(-32 100 150)">
+            {Array.from({ length: 30 }, (_, i) => (
+              <ellipse key={i} cx={100} cy={72 + i * 5.3} rx={94 - 46 * Math.sin(i / 29 * Math.PI)} ry={47} />
+            ))}
+            <circle cx="101" cy="150" r="27" fill="var(--accent)" stroke="none" />
+          </g>
+        ) : view === 1 || view === 5 ? (
+          <g transform={view === 5 ? 'translate(-40 -16)' : ''}>
+            <circle cx="100" cy="98" r="35" stroke="none" fill="var(--accent)" />
+            <circle cx="100" cy="98" r="44" strokeDasharray="1 3" />
+            <ellipse cx="100" cy="98" rx="90" ry="12" transform="rotate(-25 100 98)" />
+          </g>
+        ) : (
+          <g transform="rotate(-28 100 150)">
+            <ellipse cx="100" cy="150" rx="156" ry="56" />
+            <path d="M126 201q19 0 19-19 0 19 19 19-19 0-19 19 0-19-19-19Z" fill="currentColor" />
+          </g>
+        )}
+      </svg>
+    </span>
+  );
+}
+
+interface ArtProps { project: ProjectItem; hero: HeroConfig }
+
+export const ProjectPoster = memo(function ProjectPoster({ project, hero, variant }: ArtProps & { variant: number }) {
+  const { chart, design, notes, portfolio, Icon } = projectKind(project);
   const id = useId();
+  if (portfolio) return <PortfolioPrint hero={hero} view={variant} />;
+  const angle = variant % 3;
   const glass = `url(#${id})`;
   return (
     <span className="project-poster" aria-hidden="true">
@@ -28,9 +70,9 @@ export const ProjectPoster = memo(function ProjectPoster({ project, variant }: {
         </defs>
         <g stroke="var(--ink)" opacity=".25">
           <circle cx="100" cy="128" r="80" strokeDasharray="1 4" />
-          <ellipse cx="100" cy="128" rx="121" ry="46" transform={`rotate(${[-28,26,-48][variant]} 100 128)`} />
+          <ellipse cx="100" cy="128" rx="121" ry="46" transform={`rotate(${[-28,26,-48][angle]} 100 128)`} />
         </g>
-        <g transform={`rotate(${[0,-10,9][variant]} 100 128)`} stroke="var(--ink)" strokeLinejoin="round">
+        <g transform={`rotate(${[0,-10,9][angle]} 100 128)`} stroke="var(--ink)" strokeLinejoin="round">
           {chart ? [32,64,47,92,70,117].map((h,i) => (
             <g key={i} transform={`translate(${32+i*23} ${186-h})`}>
               <path fill={glass} d={`M0 0l9 -5 10 5v${h}l-10 5 -9 -5Z`} />
@@ -55,11 +97,11 @@ export const ProjectPoster = memo(function ProjectPoster({ project, variant }: {
   );
 });
 
-export function ProjectArt({ project }: { project: ProjectItem }) {
-  const { chart, design, Icon } = projectKind(project);
+export function ProjectArt({ project, hero }: ArtProps) {
+  const { chart, design, portfolio, Icon } = projectKind(project);
   return (
     <div className="project-cover" style={{ background: project.gradient }} aria-hidden="true">
-      <div className="art-window">
+      {portfolio ? <PortfolioPrint hero={hero} view={3} /> : <div className="art-window">
         <div className="art-bar"><i /><i /><i /></div>
         <div className="art-brand"><Icon size={18} />{project.title}</div>
         {chart ? (
@@ -74,7 +116,7 @@ export function ProjectArt({ project }: { project: ProjectItem }) {
         ) : (
           <div className="art-lines"><i /><i /><i /><i /></div>
         )}
-      </div>
+      </div>}
       {project.featured && <span className="featured-tag"><Star size={12} /> Featured</span>}
       {project.coverUrl?.trim() && <img className="detail-cover" src={project.coverUrl} alt=""
         onError={e => { e.currentTarget.hidden = true; }} />}

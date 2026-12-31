@@ -14,6 +14,15 @@ import { ContactSection } from './components/ContactSection';
 import type { CustomizerTab } from './components/CustomizerDrawer';
 import { CursorEffect } from './components/CursorEffect';
 import { ScrollProgress } from './components/ScrollProgress';
+import './layout.css';
+
+function accentForeground(hex: string) {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+  });
+  return r * .2126 + g * .7152 + b * .0722 > .179 ? '#070705' : '#fff';
+}
 
 export function App() {
   const [theme, setTheme] = useState(publicPortfolio.theme);
@@ -31,8 +40,12 @@ interface PortfolioProps {
 export function Portfolio({ data, onToggleTheme, onTogglePreview, edit }: PortfolioProps) {
   const previewMode = !edit;
   useEffect(() => {
+    document.title = [data.hero.name, data.hero.role].filter(Boolean).join(' — ') || 'Portfolio';
+  }, [data.hero.name, data.hero.role]);
+  useEffect(() => {
     document.documentElement.dataset.theme = data.theme;
     document.documentElement.style.setProperty('--accent', data.accentColor);
+    document.documentElement.style.setProperty('--on-accent', accentForeground(data.accentColor));
   }, [data.theme, data.accentColor]);
 
   useEffect(() => {
@@ -68,6 +81,7 @@ export function Portfolio({ data, onToggleTheme, onTogglePreview, edit }: Portfo
         {data.sections.projects && (
           <ProjectsSection
             projects={data.projects}
+            hero={data.hero}
             previewMode={previewMode}
             onManageProjects={() => edit?.('projects')}
           />
@@ -83,10 +97,8 @@ export function Portfolio({ data, onToggleTheme, onTogglePreview, edit }: Portfo
 
       <footer className="footer" data-scroll>
         <div className="container footer-inner scroll-in">
-          <span>
-            &copy; {new Date().getFullYear()} {data.hero.name || 'Portfolio'}. Built with
-            React &amp; TypeScript.
-          </span>
+          <span>&copy; {new Date().getFullYear()} {data.hero.name || 'Portfolio'}</span>
+          <a href="#top">Back to top ↑</a>
           {import.meta.env.DEV && !previewMode && (
             <button
               type="button"

@@ -15,7 +15,7 @@ export function ExperienceSection({ experience, title, motion = true, edit }: Ex
   return (
     <section id="experience" className={`section career-section ${motion ? '' : 'motion-off'}`}>
       <div className="container">
-        <div className="section-header-row" data-scroll>
+        <div className="section-header-row page-grid" data-scroll>
           <div className="scroll-in">
             <span className="section-eyebrow">Career</span>
             <h2 className="section-title">{title?.trim() || 'Experience'}</h2>
@@ -28,7 +28,7 @@ export function ExperienceSection({ experience, title, motion = true, edit }: Ex
             const expanded = active === item.id;
             const tools = item.tools?.split(',').map(t => t.trim()).filter(Boolean);
             return <div key={item.id} className="career-entry" data-scroll="role">
-              <article className={expanded ? 'expanded' : ''}>
+              <article className={expanded ? 'page-grid expanded' : 'page-grid'}>
                 <span className="career-period scroll-in">{item.period}</span>
                 <div className="career-panel scroll-in">
                   <h3>
